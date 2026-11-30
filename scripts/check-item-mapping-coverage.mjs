@@ -847,12 +847,15 @@ function buildPluginPool({ gameItems, mappingById, filters, freeToPlay }) {
             continue;
         }
 
-        if (sets.flatpacks.has(id)) {
-            item.pluginSetting = "enableFlatpacks";
-        } else if (sets.itemSets.has(id)) {
-            item.pluginSetting = "enableItemSets";
-        } else if (freeToPlay && sets.f2pTradeOnly.has(id)) {
-            item.pluginSetting = "includeF2PTradeOnlyItems";
+        // An item can need several settings, e.g. a trimmed armour set in F2P needs both
+        // enableItemSets and includeF2PTradeOnlyItems.
+        const pluginSettings = [
+            sets.flatpacks.has(id) && "enableFlatpacks",
+            sets.itemSets.has(id) && "enableItemSets",
+            freeToPlay && sets.f2pTradeOnly.has(id) && "includeF2PTradeOnlyItems"
+        ].filter(Boolean);
+        if (pluginSettings.length > 0) {
+            item.pluginSettings = pluginSettings;
         }
 
         if (freeToPlay && item.members) {
@@ -937,7 +940,7 @@ function compareTrackerToPool({ label, itemsPath, trackerItems, gameItems, mappi
             trackerItems: trackerItems.length,
             trackerUniqueIds: trackerById.size,
             pluginRollableItems: pool.rollable.size,
-            behindPluginSetting: rollableItems.filter((entry) => entry.pluginSetting).length,
+            behindPluginSetting: rollableItems.filter((entry) => entry.pluginSettings).length,
             notOnWikiYet: rollableItems.filter((entry) => !entry.onWiki).length,
             missingItems: missingInTracker.length,
             manuallyIgnored: manuallyIgnored.length,
@@ -971,7 +974,7 @@ function formatItem(entry) {
 
 function formatPoolItem(entry) {
     const notes = [
-        entry.pluginSetting && `plugin setting: ${entry.pluginSetting}`,
+        entry.pluginSettings && `plugin setting: ${entry.pluginSettings.join(" + ")}`,
         entry.source === "poison-weapon" && "poison weapon, not GE-tradeable",
         !entry.onWiki && "not on wiki prices list yet"
     ].filter(Boolean);
