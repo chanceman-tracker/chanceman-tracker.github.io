@@ -12,6 +12,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "seek-bzip": "^2.0.0",
     "vite": "^7.3.8"
   }
 }

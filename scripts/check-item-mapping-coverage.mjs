@@ -1,16 +1,20 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { gunzipSync } from "node:zlib";
+import Bunzip from "seek-bzip";
 
 // Compares the tracker item lists against the items the Chance Man plugin can roll.
 //
-// The plugin builds its roll pool in-game from every GE-tradeable item in the client cache,
-// plus poisonable weapon variants, minus its own filter lists. This script rebuilds that pool
-// outside the game:
-//   1. GE-tradeable items come from the OSRS Wiki prices mapping API.
+// In-game, the plugin builds its roll pool at login from the client's item definitions:
+// every item flagged GE-tradeable, plus poisonable weapon variants, minus its own filter lists.
+// This script rebuilds that same pool without the game:
+//   1. Item definitions come from the live game cache, as archived by OpenRS2. OpenRS2 downloads
+//      each new cache straight from Jagex's servers, usually within ~15 minutes of a game update.
 //   2. The plugin's filter lists are read from the plugin source on GitHub, pinned to the commit
 //      the RuneLite Plugin Hub currently ships.
 //   3. The ItemID.NAME constants in those filters are resolved to numeric ids with RuneLite's
 //      gameval ItemID.java.
+// The OSRS Wiki prices mapping is only used for wiki-style item names and for comparison.
 
 const DEFAULT_ITEMS_PATH = "public/data/items.json";
 const DEFAULT_F2P_ITEMS_PATH = "public/data/items_f2p.json";
@@ -27,6 +31,14 @@ const PLUGIN_FILTERS_DIR = "src/main/java/com/chanceman/filters";
 const RUNELITE_REPO = "runelite/runelite";
 const RUNELITE_ITEM_ID_PATH = "runelite-api/src/main/java/net/runelite/api/gameval/ItemID.java";
 
+const OPENRS2_BASE_URL = "https://archive.openrs2.org";
+const CONFIG_ARCHIVE = 2;
+const ITEM_CONFIG_GROUP = 10;
+const REFERENCE_TABLE_ARCHIVE = 255;
+
+// ChanceManPlugin.refreshTradeableItems loops item ids 0..39999.
+const PLUGIN_ITEM_ID_LIMIT = 40000;
+
 // Plugin filter files, with a minimum id count used as a sanity check against broken parsing.
 const PLUGIN_FILTERS = [
     { key: "blocked", file: "BlockedItems.java", minIds: 100 },
@@ -36,6 +48,8 @@ const PLUGIN_FILTERS = [
     { key: "poisonWeapons", file: "PoisonWeapons.java", minIds: 50 }
 ];
 const MIN_RUNELITE_ITEM_CONSTANTS = 10000;
+const MIN_GAME_ITEMS = 30000;
+const MIN_GAME_GE_TRADEABLE_ITEMS = 4000;
 
 // Tracker-specific exceptions: items the plugin can roll that the tracker deliberately leaves out.
 // Anything the plugin itself blocks does not belong here; that comes from the plugin source.
@@ -47,11 +61,12 @@ function printUsage() {
 Options:
   --items <path>           Path to tracker items JSON. Default: ${DEFAULT_ITEMS_PATH}
   --f2p-items <path>       Path to tracker F2P items JSON. Default: ${DEFAULT_F2P_ITEMS_PATH}
-  --api <url>              Mapping endpoint URL. Default: ${DEFAULT_MAPPING_URL}
+  --api <url>              Wiki mapping endpoint URL. Default: ${DEFAULT_MAPPING_URL}
+  --game-cache <id>        OpenRS2 cache id to read item data from. Default: latest live OSRS cache
   --plugin-ref <ref>       Chance Man commit/branch to read filters from. Default: Plugin Hub commit
   --runelite-ref <ref>     RuneLite commit/branch for ItemID.java. Default: ${DEFAULT_RUNELITE_REF}
-  --cache-dir <path>       Where downloaded plugin/RuneLite sources are cached. Default: ${DEFAULT_CACHE_DIR}
-  --offline                Use cached plugin/RuneLite sources only (wiki mapping is still fetched)
+  --cache-dir <path>       Where downloaded sources are cached. Default: ${DEFAULT_CACHE_DIR}
+  --offline                Use cached game/plugin/RuneLite data only (wiki mapping is still fetched)
   --limit <number>         Number of rows to print per section. Default: ${DEFAULT_PREVIEW_LIMIT}
   --report <path>          Write full comparison report JSON. Default: ${DEFAULT_REPORT_PATH}
   --write-missing <path>   Write items missing from items.json to a JSON file
@@ -64,6 +79,7 @@ const VALUE_OPTIONS = {
     "--items": "itemsPath",
     "--f2p-items": "f2pItemsPath",
     "--api": "mappingUrl",
+    "--game-cache": "gameCacheId",
     "--plugin-ref": "pluginRef",
     "--runelite-ref": "runeliteRef",
     "--cache-dir": "cacheDir",
@@ -77,6 +93,7 @@ function parseArgs(argv) {
         itemsPath: DEFAULT_ITEMS_PATH,
         f2pItemsPath: DEFAULT_F2P_ITEMS_PATH,
         mappingUrl: DEFAULT_MAPPING_URL,
+        gameCacheId: null,
         pluginRef: null,
         runeliteRef: DEFAULT_RUNELITE_REF,
         cacheDir: DEFAULT_CACHE_DIR,
@@ -111,12 +128,12 @@ function parseArgs(argv) {
                 throw new Error(`Missing value for ${arg}`);
             }
 
-            if (arg === "--limit") {
-                const parsedLimit = Number.parseInt(value, 10);
-                if (!Number.isInteger(parsedLimit) || parsedLimit < 0) {
-                    throw new Error(`Invalid --limit value "${value}"`);
+            if (arg === "--limit" || arg === "--game-cache") {
+                const parsed = Number.parseInt(value, 10);
+                if (!Number.isInteger(parsed) || parsed < 0) {
+                    throw new Error(`Invalid ${arg} value "${value}"`);
                 }
-                options.previewLimit = parsedLimit;
+                options[VALUE_OPTIONS[arg]] = parsed;
             } else {
                 options[VALUE_OPTIONS[arg]] = value;
             }
@@ -157,9 +174,13 @@ async function fetchMapping(mappingUrl) {
     return response.json();
 }
 
-async function readCacheFile(cacheDir, key) {
+// ---------------------------------------------------------------------------
+// Download cache
+// ---------------------------------------------------------------------------
+
+async function readCacheFile(cacheDir, key, binary) {
     try {
-        return await readFile(path.join(cacheDir, key), "utf8");
+        return await readFile(path.join(cacheDir, key), binary ? undefined : "utf8");
     } catch (error) {
         if (error.code === "ENOENT") {
             return null;
@@ -171,15 +192,15 @@ async function readCacheFile(cacheDir, key) {
 async function writeCacheFile(cacheDir, key, content) {
     const filePath = path.join(cacheDir, key);
     await mkdir(path.dirname(filePath), { recursive: true });
-    await writeFile(filePath, content, "utf8");
+    await writeFile(filePath, content, typeof content === "string" ? "utf8" : undefined);
 }
 
 /**
- * Returns the text at `url`, using the cache under `key`.
- * Immutable entries (content pinned to a commit sha) are only downloaded once.
+ * Returns the content at `url` (text, or a Buffer when `binary`), using the cache under `key`.
+ * Immutable entries (content pinned to a commit sha or cache id) are only downloaded once.
  */
-async function loadCachedText({ cacheDir, key, url, offline, immutable }) {
-    const cached = await readCacheFile(cacheDir, key);
+async function loadCached({ cacheDir, key, url, offline, immutable, binary = false }) {
+    const cached = await readCacheFile(cacheDir, key, binary);
 
     if (offline) {
         if (cached === null) {
@@ -192,10 +213,337 @@ async function loadCachedText({ cacheDir, key, url, offline, immutable }) {
         return cached;
     }
 
-    const text = await (await fetchResponse(url)).text();
-    await writeCacheFile(cacheDir, key, text);
-    return text;
+    const response = await fetchResponse(url);
+    const content = binary ? Buffer.from(await response.arrayBuffer()) : await response.text();
+    await writeCacheFile(cacheDir, key, content);
+    return content;
 }
+
+// ---------------------------------------------------------------------------
+// Game item definitions (OpenRS2 cache archive)
+// ---------------------------------------------------------------------------
+
+async function resolveGameCache(options) {
+    const pointerKey = "openrs2/selected-cache.json";
+
+    if (options.offline) {
+        const pointer = await readCacheFile(options.cacheDir, pointerKey, false);
+        if (!pointer) {
+            throw new Error("--offline was given but no game cache was downloaded yet. Run once without --offline.");
+        }
+        const cache = JSON.parse(pointer);
+        if (options.gameCacheId !== null && cache.id !== options.gameCacheId) {
+            throw new Error(`--offline was given but game cache ${options.gameCacheId} is not the cached one (${cache.id}).`);
+        }
+        return cache;
+    }
+
+    const caches = await (await fetchResponse(`${OPENRS2_BASE_URL}/caches.json`)).json();
+    const candidates = caches
+        .filter((cache) => cache.game === "oldschool" && cache.environment === "live" && cache.timestamp)
+        .sort((left, right) => right.timestamp.localeCompare(left.timestamp));
+
+    const selected = options.gameCacheId === null
+        ? candidates[0]
+        : candidates.find((cache) => cache.id === options.gameCacheId);
+
+    if (!selected) {
+        throw new Error(options.gameCacheId === null
+            ? "OpenRS2 lists no live Old School caches."
+            : `OpenRS2 has no live Old School cache with id ${options.gameCacheId}.`);
+    }
+
+    const cache = {
+        id: selected.id,
+        scope: selected.scope ?? "runescape",
+        timestamp: selected.timestamp,
+        builds: (selected.builds ?? []).map((build) => build.minor === null ? `${build.major}` : `${build.major}.${build.minor}`)
+    };
+    await writeCacheFile(options.cacheDir, pointerKey, `${JSON.stringify(cache, null, 2)}\n`);
+    return cache;
+}
+
+async function loadCacheGroup(options, cache, archive, group) {
+    return loadCached({
+        cacheDir: options.cacheDir,
+        key: `openrs2/${cache.id}/${archive}-${group}.dat`,
+        url: `${OPENRS2_BASE_URL}/caches/${cache.scope}/${cache.id}/archives/${archive}/groups/${group}.dat`,
+        offline: options.offline,
+        immutable: true,
+        binary: true
+    });
+}
+
+/** Unwraps a JS5 container: 1 byte compression type, 4 byte length, optional 4 byte uncompressed length. */
+function decompressContainer(buffer) {
+    const compression = buffer[0];
+    const length = buffer.readInt32BE(1);
+
+    if (compression === 0) {
+        return buffer.subarray(5, 5 + length);
+    }
+
+    const data = buffer.subarray(9, 9 + length);
+    if (compression === 1) {
+        // Jagex strips the "BZh1" stream header from bzip2 data.
+        return Bunzip.decode(Buffer.concat([Buffer.from("BZh1"), data]));
+    }
+    if (compression === 2) {
+        return gunzipSync(data);
+    }
+
+    throw new Error(`Unsupported cache container compression type ${compression}`);
+}
+
+class ByteReader {
+    constructor(buffer) {
+        this.buffer = buffer;
+        this.offset = 0;
+    }
+
+    u8() {
+        return this.buffer[this.offset++];
+    }
+
+    u16() {
+        const value = this.buffer.readUInt16BE(this.offset);
+        this.offset += 2;
+        return value;
+    }
+
+    i32() {
+        const value = this.buffer.readInt32BE(this.offset);
+        this.offset += 4;
+        return value;
+    }
+
+    skip(bytes) {
+        this.offset += bytes;
+    }
+
+    smart32(big) {
+        if (big && this.buffer[this.offset] >= 128) {
+            return this.i32() & 0x7fffffff;
+        }
+        return this.u16();
+    }
+
+    string() {
+        const start = this.offset;
+        while (this.buffer[this.offset] !== 0) {
+            this.offset += 1;
+        }
+        const value = this.buffer.subarray(start, this.offset).toString("latin1");
+        this.offset += 1;
+        return value;
+    }
+}
+
+/** Reads the file ids of one group from an archive's reference table. */
+function readGroupFileIds(referenceTable, wantedGroup) {
+    const reader = new ByteReader(referenceTable);
+    const protocol = reader.u8();
+    if (protocol < 5 || protocol > 7) {
+        throw new Error(`Unsupported reference table protocol ${protocol}`);
+    }
+    if (protocol >= 6) {
+        reader.i32(); // revision
+    }
+
+    const flags = reader.u8();
+    const big = protocol >= 7;
+    const groupCount = reader.smart32(big);
+    const groupIds = [];
+    let groupId = 0;
+    for (let index = 0; index < groupCount; index += 1) {
+        groupId += reader.smart32(big);
+        groupIds.push(groupId);
+    }
+
+    if (flags & 0x01) reader.skip(groupCount * 4); // name hashes
+    reader.skip(groupCount * 4); // checksums
+    if (flags & 0x04) reader.skip(groupCount * 8); // uncompressed checksums + lengths
+    if (flags & 0x02) reader.skip(groupCount * 64); // whirlpool digests
+    reader.skip(groupCount * 4); // versions
+
+    const fileCounts = [];
+    for (let index = 0; index < groupCount; index += 1) {
+        fileCounts.push(reader.smart32(big));
+    }
+
+    for (let index = 0; index < groupCount; index += 1) {
+        const fileIds = [];
+        let fileId = 0;
+        for (let file = 0; file < fileCounts[index]; file += 1) {
+            fileId += reader.smart32(big);
+            fileIds.push(fileId);
+        }
+        if (groupIds[index] === wantedGroup) {
+            return fileIds;
+        }
+    }
+
+    throw new Error(`Group ${wantedGroup} not found in reference table`);
+}
+
+/** Splits a decompressed multi-file group into one buffer per file. */
+function splitGroup(data, fileCount) {
+    const chunkCount = data[data.length - 1];
+    const tableStart = data.length - 1 - chunkCount * fileCount * 4;
+    const sizes = new Array(fileCount).fill(0);
+
+    let tableOffset = tableStart;
+    for (let chunk = 0; chunk < chunkCount; chunk += 1) {
+        let size = 0;
+        for (let file = 0; file < fileCount; file += 1) {
+            size += data.readInt32BE(tableOffset);
+            tableOffset += 4;
+            sizes[file] += size;
+        }
+    }
+
+    const files = sizes.map((size) => Buffer.alloc(size));
+    const written = new Array(fileCount).fill(0);
+    let dataOffset = 0;
+    tableOffset = tableStart;
+    for (let chunk = 0; chunk < chunkCount; chunk += 1) {
+        let size = 0;
+        for (let file = 0; file < fileCount; file += 1) {
+            size += data.readInt32BE(tableOffset);
+            tableOffset += 4;
+            data.copy(files[file], written[file], dataOffset, dataOffset + size);
+            written[file] += size;
+            dataOffset += size;
+        }
+    }
+
+    return files;
+}
+
+const U16_ITEM_OPCODES = new Set([1, 4, 5, 6, 7, 8, 24, 26, 75, 78, 79, 90, 91, 92, 93, 94, 95, 97, 99, 110, 111, 112, 139, 140, 148]);
+const I32_ITEM_OPCODES = new Set([12, 44, 46, 47, 49, 50, 51, 52, 53, 54]);
+const U8_ITEM_OPCODES = new Set([13, 14, 27, 42, 113, 114, 115]);
+const FLAG_ITEM_OPCODES = new Set([11, 15, 160, 251]);
+
+/**
+ * Decodes the fields this script needs from one item definition.
+ * Opcodes follow RuneLite's cache ItemLoader; opcode 65 is the GE-tradeable flag that
+ * ItemComposition.isGeTradeable() returns. Noted items don't inherit it and placeholders clear it,
+ * so the item's own definition is enough.
+ */
+function decodeItemDefinition(buffer) {
+    const reader = new ByteReader(buffer);
+    const item = { name: "null", members: false, geTradeable: false };
+
+    for (;;) {
+        const opcode = reader.u8();
+
+        if (opcode === 0) {
+            return item;
+        } else if (opcode === 2) {
+            item.name = reader.string();
+        } else if (opcode === 16) {
+            item.members = true;
+        } else if (opcode === 65) {
+            item.geTradeable = true;
+        } else if (U16_ITEM_OPCODES.has(opcode) || opcode === 98 || opcode === 149) {
+            reader.u16();
+        } else if (I32_ITEM_OPCODES.has(opcode)) {
+            reader.i32();
+        } else if (U8_ITEM_OPCODES.has(opcode)) {
+            reader.u8();
+        } else if (FLAG_ITEM_OPCODES.has(opcode)) {
+            // no payload
+        } else if (opcode === 3 || opcode === 9 || (opcode >= 30 && opcode < 40)) {
+            reader.string();
+        } else if (opcode === 23 || opcode === 25) {
+            reader.u16();
+            reader.u8();
+        } else if (opcode === 45 || opcode === 48) {
+            reader.i32();
+            reader.u8();
+        } else if (opcode === 40 || opcode === 41) {
+            reader.skip(reader.u8() * 4);
+        } else if (opcode === 43) {
+            reader.u8();
+            while (reader.u8() !== 0) {
+                reader.string();
+            }
+        } else if (opcode >= 100 && opcode < 110) {
+            reader.skip(4);
+        } else if (opcode === 161) {
+            reader.skip(reader.u16() * 2);
+        } else if (opcode === 200) {
+            reader.u8();
+            reader.u8();
+            reader.string();
+        } else if (opcode === 201 || opcode === 202) {
+            reader.u8();
+            reader.u16();
+            if (opcode === 202) {
+                reader.u16();
+            }
+            reader.u16();
+            reader.i32();
+            reader.i32();
+            reader.string();
+        } else if (opcode === 249) {
+            const count = reader.u8();
+            for (let index = 0; index < count; index += 1) {
+                const type = reader.u8();
+                reader.skip(3); // param id
+                if (type === 1) {
+                    reader.string();
+                } else if (type === 2) {
+                    reader.skip(8);
+                } else {
+                    reader.i32();
+                }
+            }
+        } else {
+            throw new Error(`unknown item opcode ${opcode}`);
+        }
+    }
+}
+
+async function loadGameItems(options) {
+    const cache = await resolveGameCache(options);
+    const referenceTable = decompressContainer(await loadCacheGroup(options, cache, REFERENCE_TABLE_ARCHIVE, CONFIG_ARCHIVE));
+    const fileIds = readGroupFileIds(referenceTable, ITEM_CONFIG_GROUP);
+    const files = splitGroup(decompressContainer(await loadCacheGroup(options, cache, CONFIG_ARCHIVE, ITEM_CONFIG_GROUP)), fileIds.length);
+
+    const items = new Map();
+    const failures = [];
+    for (let index = 0; index < fileIds.length; index += 1) {
+        try {
+            items.set(fileIds[index], decodeItemDefinition(files[index]));
+        } catch (error) {
+            failures.push(`${fileIds[index]}: ${error.message}`);
+        }
+    }
+
+    if (failures.length > 0) {
+        throw new Error(
+            `${failures.length} item definition(s) in game cache ${cache.id} could not be decoded ` +
+            `(first: ${failures[0]}). The game probably added a new item field; update decodeItemDefinition ` +
+            "to match RuneLite's cache ItemLoader."
+        );
+    }
+
+    const geTradeableCount = [...items.values()].filter((item) => item.geTradeable).length;
+    if (items.size < MIN_GAME_ITEMS || geTradeableCount < MIN_GAME_GE_TRADEABLE_ITEMS) {
+        throw new Error(
+            `Game cache ${cache.id} decoded to ${items.size} items with ${geTradeableCount} GE-tradeable ` +
+            `(expected at least ${MIN_GAME_ITEMS} / ${MIN_GAME_GE_TRADEABLE_ITEMS}). The cache format probably changed.`
+        );
+    }
+
+    return { cache, items, geTradeableCount, maxItemId: Math.max(...items.keys()) };
+}
+
+// ---------------------------------------------------------------------------
+// Plugin filters (plugin source + RuneLite ItemID constants)
+// ---------------------------------------------------------------------------
 
 function parseGithubRepo(repositoryUrl) {
     const match = /github\.com[/:]([^/]+\/[^/.]+?)(?:\.git)?\/?$/.exec(repositoryUrl.trim());
@@ -206,7 +554,7 @@ function parseGithubRepo(repositoryUrl) {
 }
 
 async function resolvePluginSource(options) {
-    const hubEntry = await loadCachedText({
+    const hubEntry = await loadCached({
         cacheDir: options.cacheDir,
         key: "plugin-hub/chance-man.properties",
         url: PLUGIN_HUB_ENTRY_URL,
@@ -241,7 +589,7 @@ async function resolveRuneliteSha(options) {
     }
 
     if (options.offline) {
-        const cachedSha = await readCacheFile(options.cacheDir, pointerKey);
+        const cachedSha = await readCacheFile(options.cacheDir, pointerKey, false);
         if (!cachedSha) {
             throw new Error(`--offline was given but RuneLite ref "${options.runeliteRef}" was never resolved. Run once without --offline.`);
         }
@@ -282,7 +630,7 @@ function stripJavaComments(source) {
     return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
 }
 
-/** Resolves every ItemID.NAME reference in a plugin filter file to a numeric id. */
+/** Resolves every item id in a plugin filter file: ItemID.NAME references and raw numeric ids. */
 function extractFilterIds(filter, source, constants) {
     let code = stripJavaComments(source);
 
@@ -328,7 +676,7 @@ async function loadPluginFilters(options) {
     const plugin = await resolvePluginSource(options);
     const runeliteSha = await resolveRuneliteSha(options);
 
-    const itemIdSource = await loadCachedText({
+    const itemIdSource = await loadCached({
         cacheDir: options.cacheDir,
         key: `runelite/${runeliteSha}/ItemID.java`,
         url: `https://raw.githubusercontent.com/${RUNELITE_REPO}/${runeliteSha}/${RUNELITE_ITEM_ID_PATH}`,
@@ -336,16 +684,10 @@ async function loadPluginFilters(options) {
         immutable: true
     });
     const constants = parseItemIdConstants(itemIdSource);
-    const constantNamesById = new Map();
-    for (const [name, id] of constants) {
-        if (!constantNamesById.has(id)) {
-            constantNamesById.set(id, name);
-        }
-    }
 
     const sets = {};
     for (const filter of PLUGIN_FILTERS) {
-        const source = await loadCachedText({
+        const source = await loadCached({
             cacheDir: options.cacheDir,
             key: `plugin/${plugin.repo}/${plugin.ref}/${filter.file}`,
             url: `https://raw.githubusercontent.com/${plugin.repo}/${plugin.ref}/${PLUGIN_FILTERS_DIR}/${filter.file}`,
@@ -358,10 +700,13 @@ async function loadPluginFilters(options) {
     return {
         plugin,
         runelite: { repo: RUNELITE_REPO, ref: options.runeliteRef, sha: runeliteSha, constants: constants.size },
-        sets,
-        constantNamesById
+        sets
     };
 }
+
+// ---------------------------------------------------------------------------
+// Comparison
+// ---------------------------------------------------------------------------
 
 function normalizeName(name) {
     return String(name ?? "")
@@ -478,21 +823,23 @@ function buildMappingIndex(mappingItems) {
  * F2P trade-only) are included and tagged with that setting, so the tracker can filter them later.
  * Only BlockedItems, which no setting can enable, is excluded.
  */
-function buildPluginPool({ mappingById, filters, freeToPlay, trackerById }) {
-    const { sets, constantNamesById } = filters;
+function buildPluginPool({ gameItems, mappingById, filters, freeToPlay }) {
+    const { sets } = filters;
     const rollable = new Map();
     const blockedByPlugin = [];
-    const unknownMembership = [];
 
-    const candidateIds = new Set([...mappingById.keys(), ...sets.poisonWeapons]);
+    for (const [id, gameItem] of gameItems) {
+        const isPoisonWeapon = sets.poisonWeapons.has(id);
+        if (id >= PLUGIN_ITEM_ID_LIMIT || !(gameItem.geTradeable || isPoisonWeapon)) {
+            continue;
+        }
 
-    for (const id of candidateIds) {
-        const wikiEntry = mappingById.get(id);
         const item = {
             id,
-            name: wikiEntry?.name ?? trackerById.get(id)?.name ?? constantNamesById.get(id) ?? null,
-            members: wikiEntry ? Boolean(wikiEntry.members) : null,
-            source: wikiEntry ? "ge-tradeable" : "poison-weapon"
+            name: mappingById.get(id)?.name ?? gameItem.name,
+            members: gameItem.members,
+            onWiki: mappingById.has(id),
+            source: gameItem.geTradeable ? "ge-tradeable" : "poison-weapon"
         };
 
         if (sets.blocked.has(id)) {
@@ -508,55 +855,70 @@ function buildPluginPool({ mappingById, filters, freeToPlay, trackerById }) {
             item.pluginSetting = "includeF2PTradeOnlyItems";
         }
 
-        if (freeToPlay) {
-            if (item.members === null) {
-                unknownMembership.push(item);
-                continue;
-            }
-            if (item.members) {
-                continue;
-            }
+        if (freeToPlay && item.members) {
+            continue;
         }
 
         rollable.set(id, item);
     }
 
-    return { rollable, blockedByPlugin, unknownMembership };
+    return { rollable, blockedByPlugin };
 }
 
-function compareTrackerToPool({ label, itemsPath, trackerItems, mappingById, filters, freeToPlay }) {
+function notInPoolReason(id, gameItems, blockedIds, freeToPlay) {
+    const gameItem = gameItems.get(id);
+    if (!gameItem) {
+        return "Not in game data";
+    }
+    if (blockedIds.has(id)) {
+        return "BlockedItems";
+    }
+    if (freeToPlay && gameItem.members) {
+        return "Members item";
+    }
+    if (id >= PLUGIN_ITEM_ID_LIMIT) {
+        return `Id above plugin loop limit (${PLUGIN_ITEM_ID_LIMIT})`;
+    }
+    return "Not GE-tradeable in game data";
+}
+
+function compareTrackerToPool({ label, itemsPath, trackerItems, gameItems, mappingById, filters, freeToPlay }) {
     const trackerIndex = buildTrackerIndex(trackerItems);
-    const pool = buildPluginPool({ mappingById, filters, freeToPlay, trackerById: trackerIndex.trackerById });
+    const { trackerById } = trackerIndex;
+    const pool = buildPluginPool({ gameItems, mappingById, filters, freeToPlay });
     const blockedIds = new Set(pool.blockedByPlugin.map((entry) => entry.id));
 
     const rollableItems = [...pool.rollable.values()];
     const missingInTracker = rollableItems
-        .filter((entry) => !trackerIndex.trackerById.has(entry.id) && !MANUAL_IGNORED_IDS.has(entry.id))
+        .filter((entry) => !trackerById.has(entry.id) && !MANUAL_IGNORED_IDS.has(entry.id))
         .sort(byName);
     const manuallyIgnored = rollableItems
-        .filter((entry) => !trackerIndex.trackerById.has(entry.id) && MANUAL_IGNORED_IDS.has(entry.id))
+        .filter((entry) => !trackerById.has(entry.id) && MANUAL_IGNORED_IDS.has(entry.id))
         .sort(byName);
 
-    const trackerEntries = [...trackerIndex.trackerById.values()].map(({ __index, ...entry }) => entry);
+    const trackerEntries = [...trackerById.values()].map(({ __index, ...entry }) => entry);
     const trackerItemsBlockedByPlugin = trackerEntries
         .filter((entry) => blockedIds.has(entry.id))
         .map((entry) => ({ id: entry.id, name: entry.name ?? null }));
-    // On the wiki prices page but deliberately absent from both: the plugin always blocks them.
-    // In the F2P view, members items are left out since they are expected to be missing.
-    const onWikiNotInTrackerOrPlugin = pool.blockedByPlugin
-        .filter((entry) => !trackerIndex.trackerById.has(entry.id) && !(freeToPlay && entry.members))
-        .sort(byName);
     const extraInTracker = trackerEntries
         .filter((entry) => !pool.rollable.has(entry.id) && !blockedIds.has(entry.id))
         .map((entry) => ({
             id: entry.id,
             name: entry.name ?? null,
-            reason: !mappingById.has(entry.id)
-                ? "Not GE-tradeable and not a poisonable weapon"
-                : freeToPlay && mappingById.get(entry.id).members
-                    ? "Members item in F2P list"
-                    : "Not in plugin pool"
+            reason: notInPoolReason(entry.id, gameItems, blockedIds, freeToPlay)
         }));
+
+    // On the wiki prices page but absent from both tracker and plugin. In the F2P view,
+    // members items are left out since they are expected to be missing.
+    const onWikiNotInTrackerOrPlugin = [...mappingById.values()]
+        .filter((entry) => !trackerById.has(entry.id) && !pool.rollable.has(entry.id))
+        .filter((entry) => !(freeToPlay && (gameItems.get(entry.id)?.members ?? entry.members)))
+        .map((entry) => ({
+            id: entry.id,
+            name: entry.name ?? null,
+            reason: notInPoolReason(entry.id, gameItems, blockedIds, freeToPlay)
+        }))
+        .sort(byName);
 
     const nameMismatches = trackerEntries
         .filter((entry) => mappingById.has(entry.id))
@@ -573,8 +935,10 @@ function compareTrackerToPool({ label, itemsPath, trackerItems, mappingById, fil
         freeToPlay,
         summary: {
             trackerItems: trackerItems.length,
-            trackerUniqueIds: trackerIndex.trackerById.size,
+            trackerUniqueIds: trackerById.size,
             pluginRollableItems: pool.rollable.size,
+            behindPluginSetting: rollableItems.filter((entry) => entry.pluginSetting).length,
+            notOnWikiYet: rollableItems.filter((entry) => !entry.onWiki).length,
             missingItems: missingInTracker.length,
             manuallyIgnored: manuallyIgnored.length,
             extraItems: extraInTracker.length,
@@ -582,9 +946,6 @@ function compareTrackerToPool({ label, itemsPath, trackerItems, mappingById, fil
             nameMismatches: nameMismatches.length,
             blockedByPlugin: pool.blockedByPlugin.length,
             onWikiNotInTrackerOrPlugin: onWikiNotInTrackerOrPlugin.length,
-            behindPluginSetting: rollableItems.filter((entry) => entry.pluginSetting).length,
-            poisonWeaponsNotOnWiki: rollableItems.filter((entry) => entry.source === "poison-weapon").length,
-            unknownMembership: pool.unknownMembership.length,
             duplicateTrackerIds: trackerIndex.duplicates.length,
             invalidTrackerEntries: trackerIndex.invalidEntries.length
         },
@@ -595,19 +956,25 @@ function compareTrackerToPool({ label, itemsPath, trackerItems, mappingById, fil
         nameMismatches,
         onWikiNotInTrackerOrPlugin,
         blockedByPlugin: pool.blockedByPlugin.sort(byName),
-        unknownMembership: pool.unknownMembership.sort(byName),
         duplicateTrackerIds: trackerIndex.duplicates,
         invalidTrackerEntries: trackerIndex.invalidEntries
     };
 }
+
+// ---------------------------------------------------------------------------
+// Output
+// ---------------------------------------------------------------------------
 
 function formatItem(entry) {
     return `${entry.id} | ${entry.name ?? "(no name)"}`;
 }
 
 function formatPoolItem(entry) {
-    const notes = [entry.pluginSetting && `plugin setting: ${entry.pluginSetting}`, entry.source === "poison-weapon" && "poison weapon, not on wiki"]
-        .filter(Boolean);
+    const notes = [
+        entry.pluginSetting && `plugin setting: ${entry.pluginSetting}`,
+        entry.source === "poison-weapon" && "poison weapon, not GE-tradeable",
+        !entry.onWiki && "not on wiki prices list yet"
+    ].filter(Boolean);
     return notes.length > 0 ? `${formatItem(entry)} | ${notes.join(", ")}` : formatItem(entry);
 }
 
@@ -637,7 +1004,7 @@ function printComparison(comparison, previewLimit) {
     console.log(`Tracker items: ${comparison.summary.trackerItems}`);
     console.log(`Plugin rollable items (any config): ${comparison.summary.pluginRollableItems} ` +
         `(${comparison.summary.behindPluginSetting} behind a plugin setting, ` +
-        `${comparison.summary.poisonWeaponsNotOnWiki} poison weapons not on the wiki list)`);
+        `${comparison.summary.notOnWikiYet} not on the wiki prices list yet)`);
 
     printSection("Missing in tracker (plugin can roll, tracker lacks)", comparison.missingInTracker, previewLimit, formatPoolItem);
     printSection("Extra in tracker (plugin can never roll)", comparison.extraInTracker, previewLimit, formatItemWithReason);
@@ -645,10 +1012,7 @@ function printComparison(comparison, previewLimit) {
     printSection("Name mismatches", comparison.nameMismatches, previewLimit,
         (entry) => `${entry.id} | tracker="${entry.trackerName ?? ""}" | wiki="${entry.wikiName ?? ""}"`);
     printSection("Manually ignored", comparison.manuallyIgnored, previewLimit);
-    printSection("On wiki prices page, not in tracker, not in plugin (blocked)", comparison.onWikiNotInTrackerOrPlugin, previewLimit);
-    if (comparison.unknownMembership.length > 0) {
-        printSection("Excluded: members flag unknown (not on wiki mapping)", comparison.unknownMembership, previewLimit);
-    }
+    printSection("On wiki prices page, not in tracker, not in plugin", comparison.onWikiNotInTrackerOrPlugin, previewLimit, formatItemWithReason);
     printSection("Duplicate tracker ids", comparison.duplicateTrackerIds, previewLimit,
         (entry) => `${entry.id} | first index ${entry.firstIndex} | duplicate index ${entry.duplicateIndex}`);
     printSection("Invalid tracker entries", comparison.invalidTrackerEntries, previewLimit,
@@ -674,10 +1038,11 @@ async function writeJson(filePath, data) {
 async function main() {
     const options = parseArgs(process.argv.slice(2));
 
-    const [trackerItems, f2pTrackerItems, wikiMapping, filters] = await Promise.all([
+    const [trackerItems, f2pTrackerItems, wikiMapping, game, filters] = await Promise.all([
         loadJsonFile(options.itemsPath),
         loadJsonFile(options.f2pItemsPath),
         fetchMapping(options.mappingUrl),
+        loadGameItems(options),
         loadPluginFilters(options)
     ]);
 
@@ -687,26 +1052,34 @@ async function main() {
 
     const mappingIndex = buildMappingIndex(wikiMapping);
     const generatedAt = new Date().toISOString();
+    const shared = { gameItems: game.items, mappingById: mappingIndex.mappingById, filters };
 
     const members = compareTrackerToPool({
+        ...shared,
         label: "Members",
         itemsPath: options.itemsPath,
         trackerItems,
-        mappingById: mappingIndex.mappingById,
-        filters,
         freeToPlay: false
     });
     const freeToPlay = compareTrackerToPool({
+        ...shared,
         label: "Free-to-play",
         itemsPath: options.f2pItemsPath,
         trackerItems: f2pTrackerItems,
-        mappingById: mappingIndex.mappingById,
-        filters,
         freeToPlay: true
     });
 
     const filterCounts = Object.fromEntries(Object.entries(filters.sets).map(([key, ids]) => [key, ids.size]));
     const sources = {
+        gameCache: {
+            source: OPENRS2_BASE_URL,
+            id: game.cache.id,
+            timestamp: game.cache.timestamp,
+            builds: game.cache.builds,
+            items: game.items.size,
+            geTradeableItems: game.geTradeableCount,
+            maxItemId: game.maxItemId
+        },
         wikiApi: options.mappingUrl,
         wikiMappingItems: wikiMapping.length,
         plugin: {
@@ -725,11 +1098,18 @@ async function main() {
     };
 
     console.log(`Checked tracker coverage on ${generatedAt}`);
-    console.log(`Wiki API: ${options.mappingUrl} (${wikiMapping.length} GE-tradeable items)`);
+    console.log(`Game cache: OpenRS2 #${game.cache.id}, build ${game.cache.builds.join("/") || "?"}, ` +
+        `captured ${game.cache.timestamp} (${game.items.size} items, ${game.geTradeableCount} GE-tradeable)`);
     console.log(`Plugin: ${filters.plugin.repo}@${filters.plugin.ref.slice(0, 12)}` +
         (sources.plugin.matchesPluginHub ? " (Plugin Hub release)" : ` (Plugin Hub release is ${String(filters.plugin.hubCommit).slice(0, 12)})`));
     console.log(`RuneLite ItemID: ${filters.runelite.ref}@${filters.runelite.sha.slice(0, 12)} (${filters.runelite.constants} constants)`);
     console.log(`Plugin filters: ${Object.entries(filterCounts).map(([key, count]) => `${key}=${count}`).join(", ")}`);
+    console.log(`Wiki prices list: ${wikiMapping.length} items (used for names and comparison only)`);
+
+    if (game.maxItemId >= PLUGIN_ITEM_ID_LIMIT) {
+        console.log(`\nWarning: the game now has item ids up to ${game.maxItemId}, but the plugin only scans ids below ` +
+            `${PLUGIN_ITEM_ID_LIMIT}. Newer items can't be rolled until the plugin raises that limit.`);
+    }
 
     if (mappingIndex.duplicates.length > 0 || mappingIndex.invalidEntries.length > 0) {
         console.log(`\nWiki mapping problems: ${mappingIndex.duplicates.length} duplicate ids, ${mappingIndex.invalidEntries.length} invalid entries`);
