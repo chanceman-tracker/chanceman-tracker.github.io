@@ -3037,40 +3037,40 @@ export const REQUIREMENT_CHECKS = {
     hasObtainedKarilsLeathertop(ctx) {
         return hasObtainedKarilsLeathertop(ctx);
     },
-    hasObtainedBloodMoonHelm(ctx) {
-        return hasObtainedBloodMoonHelm(ctx);
+    canWearBloodMoonHelm(ctx) {
+        return canWearBloodMoonHelm(ctx);
     },
 
-    hasObtainedBloodMoonTassets(ctx) {
-        return hasObtainedBloodMoonTassets(ctx);
+    canWearBloodMoonTassets(ctx) {
+        return canWearBloodMoonTassets(ctx);
     },
 
-    hasObtainedBloodMoonChestplate(ctx) {
-        return hasObtainedBloodMoonChestplate(ctx);
+    canWearBloodMoonChestplate(ctx) {
+        return canWearBloodMoonChestplate(ctx);
     },
 
-    hasObtainedBlueMoonChestplate(ctx) {
-        return hasObtainedBlueMoonChestplate(ctx);
+    canWearBlueMoonChestplate(ctx) {
+        return canWearBlueMoonChestplate(ctx);
     },
 
-    hasObtainedBlueMoonHelm(ctx) {
-        return hasObtainedBlueMoonHelm(ctx);
+    canWearBlueMoonHelm(ctx) {
+        return canWearBlueMoonHelm(ctx);
     },
 
-    hasObtainedBlueMoonTassets(ctx) {
-        return hasObtainedBlueMoonTassets(ctx);
+    canWearBlueMoonTassets(ctx) {
+        return canWearBlueMoonTassets(ctx);
     },
 
-    hasObtainedEclipseMoonChestplate(ctx) {
-        return hasObtainedEclipseMoonChestplate(ctx);
+    canWearEclipseMoonChestplate(ctx) {
+        return canWearEclipseMoonChestplate(ctx);
     },
 
-    hasObtainedEclipseMoonHelm(ctx) {
-        return hasObtainedEclipseMoonHelm(ctx);
+    canWearEclipseMoonHelm(ctx) {
+        return canWearEclipseMoonHelm(ctx);
     },
 
-    hasObtainedEclipseMoonTassets(ctx) {
-        return hasObtainedEclipseMoonTassets(ctx);
+    canWearEclipseMoonTassets(ctx) {
+        return canWearEclipseMoonTassets(ctx);
     },
     canCompleteTheBloodMoonRises(ctx) {
         return canCompleteTheBloodMoonRises(ctx);
@@ -6511,49 +6511,76 @@ function hasObtainedKarilsLeathertop(ctx) {
         has(ctx, 4736); // Karil's leathertop
 }
 
-function hasObtainedBloodMoonHelm(ctx) {
-    return hasObtainedItem(ctx, 29028) ||
-        has(ctx, 29028); // Blood moon helm
+function canWearBloodMoonHelm(ctx) {
+    return allTrue([
+        ctx.player.levels.Strength >= 75,
+        ctx.player.levels.Defence >= 50,
+        has(ctx, 29028) // Blood moon helm3
+            ])
 }
 
-function hasObtainedBloodMoonTassets(ctx) {
-    return hasObtainedItem(ctx, 29025) ||
-        has(ctx, 29025); // Blood moon tassets
+function canWearBloodMoonTassets(ctx) {
+    return allTrue([
+        ctx.player.levels.Strength >= 75,
+        ctx.player.levels.Defence >= 50,
+        has(ctx, 29025) // Blood moon tassets
+            ])
 }
 
-function hasObtainedBloodMoonChestplate(ctx) {
-    return hasObtainedItem(ctx, 29022) ||
-        has(ctx, 29022); // Blood moon chestplate
+function canWearBloodMoonChestplate(ctx) {
+    return allTrue([
+        ctx.player.levels.Strength >= 75,
+        ctx.player.levels.Defence >= 50,
+        has(ctx, 29022) // Blood moon chestplate
+    ])
 }
 
-function hasObtainedBlueMoonChestplate(ctx) {
-    return hasObtainedItem(ctx, 29013) ||
-        has(ctx, 29013); // Blue moon chestplate
+function canWearBlueMoonChestplate(ctx) {
+    return allTrue([
+        ctx.player.levels.Magic >= 75,
+        ctx.player.levels.Defence >= 50,
+        has(ctx, 29013) // Blue moon chestplate
+    ])
 }
 
-function hasObtainedBlueMoonHelm(ctx) {
-    return hasObtainedItem(ctx, 29019) ||
-        has(ctx, 29019); // Blue moon helm
+function canWearBlueMoonHelm(ctx) {
+    return allTrue([
+        ctx.player.levels.Magic >= 75,
+        ctx.player.levels.Defence >= 50,
+        has(ctx, 29019) // Blue moon helm
+    ])
 }
 
-function hasObtainedBlueMoonTassets(ctx) {
-    return hasObtainedItem(ctx, 29016) ||
-        has(ctx, 29016); // Blue moon tassets
+function canWearBlueMoonTassets(ctx) {
+    return allTrue([
+        ctx.player.levels.Magic >= 75,
+        ctx.player.levels.Defence >= 50,
+        has(ctx, 29016) // Blue moon tassets
+            ])
 }
 
-function hasObtainedEclipseMoonChestplate(ctx) {
-    return hasObtainedItem(ctx, 29004) ||
-        has(ctx, 29004); // Eclipse moon chestplate
+function canWearEclipseMoonChestplate(ctx) {
+    return allTrue([
+        ctx.player.levels.Ranged >= 75,
+        ctx.player.levels.Defence >= 50,
+        has(ctx, 29004) // Eclipse moon chestplate
+        ])
 }
 
-function hasObtainedEclipseMoonHelm(ctx) {
-    return hasObtainedItem(ctx, 29010) ||
-        has(ctx, 29010); // Eclipse moon helm
+function canWearEclipseMoonHelm(ctx) {
+    return allTrue([
+        ctx.player.levels.Ranged >= 75,
+        ctx.player.levels.Defence >= 50,
+        has(ctx, 29010) // Eclipse moon helm
+        ])
 }
 
-function hasObtainedEclipseMoonTassets(ctx) {
-    return hasObtainedItem(ctx, 29007) ||
-        has(ctx, 29007); // Eclipse moon tassets
+function canWearEclipseMoonTassets(ctx) {
+    return allTrue([
+        ctx.player.levels.Ranged >= 75,
+        ctx.player.levels.Defence >= 50,
+        has(ctx, 29007) // Eclipse moon tassets
+        ])
 }
 
 function hasBonesForBonesToPeaches(ctx) {

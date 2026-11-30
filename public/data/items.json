@@ -24949,8 +24949,8 @@
     "sources": {
       "other": {
         "Degrading a Blood moon chestplate": {
-          "notes": "Degrading Blood moon chestplate.",
-          "rule": "hasObtainedBloodMoonChestplate"
+          "notes": "Dropping Blood moon chestplate after it has degraded.",
+          "rule": "canWearBloodMoonChestplate"
         }
       }
     }
@@ -24979,8 +24979,8 @@
     "sources": {
       "other": {
         "Degrading a Blood moon helm": {
-          "notes": "Degrading Blood moon helm.",
-          "rule": "hasObtainedBloodMoonHelm"
+          "notes": "Dropping Blood moon helm after it has degraded.",
+          "rule": "canWearBloodMoonHelm"
         }
       }
     }
@@ -25009,8 +25009,8 @@
     "sources": {
       "other": {
         "Degrading some Blood moon tassets": {
-          "notes": "Degrading Blood moon tassets.",
-          "rule": "hasObtainedBloodMoonTassets"
+          "notes": "Dropping Blood moon tassets after it has degraded.",
+          "rule": "canWearBloodMoonTassets"
         }
       }
     }
@@ -26791,8 +26791,8 @@
     "sources": {
       "other": {
         "Degrading a Blue moon chestplate": {
-          "notes": "Degrading Blue moon chestplate.",
-          "rule": "hasObtainedBlueMoonChestplate"
+          "notes": "Dropping Blue moon chestplate after it has degraded.",
+          "rule": "canWearBlueMoonChestplate"
         }
       }
     }
@@ -26821,8 +26821,8 @@
     "sources": {
       "other": {
         "Degrading a Blue moon helm": {
-          "notes": "Degrading Blue moon helm.",
-          "rule": "hasObtainedBlueMoonHelm"
+          "notes": "Dropping Blue moon helm after it has degraded.",
+          "rule": "canWearBlueMoonHelm"
         }
       }
     }
@@ -26868,8 +26868,8 @@
     "sources": {
       "other": {
         "Degrading some Blue moon tassets": {
-          "notes": "Degrading Blue moon tassets.",
-          "rule": "hasObtainedBlueMoonTassets"
+          "notes": "Dropping Blue moon tassets after it has degraded.",
+          "rule": "canWearBlueMoonTassets"
         }
       }
     }
@@ -56078,8 +56078,8 @@
     "sources": {
       "other": {
         "Degrading an Eclipse moon chestplate": {
-          "notes": "Degrading an Eclipse moon chestplate.",
-          "rule": "hasObtainedEclipseMoonChestplate"
+          "notes": "Dropping Eclipse moon chestplate after it has degraded.",
+          "rule": "canWearEclipseMoonChestplate"
         }
       }
     }
@@ -56108,8 +56108,8 @@
     "sources": {
       "other": {
         "Degrading an Eclipse moon helm": {
-          "notes": "Degrading an Eclipse moon helm.",
-          "rule": "hasObtainedEclipseMoonHelm"
+          "notes": "Dropping Eclipse moon helm after it has degraded.",
+          "rule": "canWearEclipseMoonHelm"
         }
       }
     }
@@ -56138,8 +56138,8 @@
     "sources": {
       "other": {
         "Degrading some Eclipse moon tassets": {
-          "notes": "Degrading an Eclipse moon tassets.",
-          "rule": "hasObtainedEclipseMoonTassets"
+          "notes": "Dropping Eclipse moon tassets after it has degraded.",
+          "rule": "canWearEclipseMoonTassets"
         }
       }
     }
