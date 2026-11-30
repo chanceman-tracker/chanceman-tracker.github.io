@@ -6699,6 +6699,8 @@ function hasAnyFeather(ctx) {
         10088,
         10087,
         10090,
+        34783,
+        34785
     ]);
 }
 
@@ -6709,6 +6711,8 @@ function hasAnyFeatherButStripy(ctx) {
         10091,
         10088,
         10090,
+        34783,
+        34785
     ]);
 }
 

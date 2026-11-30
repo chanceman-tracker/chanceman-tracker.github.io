@@ -12895,7 +12895,7 @@
   {
     "index": 319,
     "id": 29784,
-    "name": "Araxyte venom sack",
+    "name": "Araxyte venom sac",
     "image": "araxyte_venom_sack.png",
     "sources": {
       "drops": {
@@ -21315,6 +21315,19 @@
       "drops": {
         "Reward casket (medium) Standard": {
           "droprate": "1/2266"
+        }
+      }
+    }
+  },
+  {
+    "index": 4627,
+    "id": 34785,
+    "name": "Black feather",
+    "image": "Black_feather.png",
+    "sources": {
+      "drops": {
+        "Black honey buzzard": {
+          "droprate": "Always"
         }
       }
     }
@@ -116355,6 +116368,39 @@
     ]
   },
   {
+    "index": 4626,
+    "id": 34769,
+    "name": "Painted kiteshield",
+    "image": "Painted_kiteshield.png",
+    "sources": {
+      "shops": {
+        "Yes": "No requirements"
+      }
+    }
+  },
+  {
+    "index": 4625,
+    "id": 34772,
+    "name": "Painted shortbow",
+    "image": "Painted_shortbow.png",
+    "sources": {
+      "shops": {
+        "Yes": "No requirements"
+      }
+    }
+  },
+  {
+    "index": 4624,
+    "id": 34766,
+    "name": "Painted shortsword",
+    "image": "Painted_shortsword.png",
+    "sources": {
+      "shops": {
+        "Yes": "No requirements"
+      }
+    }
+  },
+  {
     "index": 2762,
     "id": 5502,
     "name": "Palm sapling",
@@ -173596,8 +173642,8 @@
   {
     "index": 4551,
     "id": 33905,
-    "name": "Wyrmscraig villager robe top (A, yellow)",
-    "image": "Wyrmscraig_villager_robe_top_(A,_yellow).png",
+    "name": "Wyrmscraig villager robe top (A, beige)",
+    "image": "Wyrmscraig_villager_robe_top_(A,_beige).png",
     "sources": {
       "shops": {
         "Yes": "canCompleteFallenFromGrace"
@@ -173684,8 +173730,8 @@
   {
     "index": 4559,
     "id": 33908,
-    "name": "Wyrmscraig villager robe top (B, yellow)",
-    "image": "Wyrmscraig_villager_robe_top_(B,_yellow).png",
+    "name": "Wyrmscraig villager robe bottom (A, green)",
+    "image": "Wyrmscraig_villager_robe_bottom_(B,_green).png",
     "sources": {
       "shops": {
         "Yes": "canCompleteFallenFromGrace"
@@ -173992,8 +174038,8 @@
   {
     "index": 4587,
     "id": 34013,
-    "name": "Wyrmscraig villager work skirt (yellow)",
-    "image": "Wyrmscraig_villager_work_skirt_(yellow).png",
+    "name": "Wyrmscraig villager work skirt (beige)",
+    "image": "Wyrmscraig_villager_work_skirt_(beige).png",
     "sources": {
       "shops": {
         "Yes": "canCompleteFallenFromGrace"

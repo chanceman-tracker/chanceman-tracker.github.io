@@ -7794,6 +7794,35 @@
     }
   },
   {
+    "index": 1799,
+    "id": 12865,
+    "name": "Green dragonhide set",
+    "image": "green_dragonhide_set.png",
+    "tags": [
+      "itemset"
+    ],
+    "sources": {
+      "other": {
+        "Creating a set at the Grand Exchange": {
+          "notes": "Requires Green d'hide body, chaps and vambraces.",
+          "rule": {
+            "all": [
+              {
+                "has": 1135
+              },
+              {
+                "has": 1099
+              },
+              {
+                "has": 1065
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
     "index": 1800,
     "id": 1771,
     "name": "Green dye",
@@ -7941,6 +7970,36 @@
     "sources": {
       "other": {
         "Complete a birthday holiday event": {}
+      }
+    }
+  },
+  {
+    "index": 1912,
+    "id": 13175,
+    "name": "Halloween mask set",
+    "image": "halloween_mask_set.png",
+    "tags": [
+      "itemset",
+      "Holiday"
+    ],
+    "sources": {
+      "other": {
+        "Complete a Halloween holiday event": {
+          "notes": "Requires the Red, Blue and Green halloween masks.",
+          "rule": {
+            "all": [
+              {
+                "has": 1057
+              },
+              {
+                "has": 1055
+              },
+              {
+                "has": 1053
+              }
+            ]
+          }
+        }
       }
     }
   },
@@ -11768,6 +11827,77 @@
               },
               {
                 "has": 1765
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  {
+    "index": 4626,
+    "id": 34769,
+    "name": "Painted kiteshield",
+    "image": "Painted_kiteshield.png",
+    "sources": {
+      "shops": {
+        "Yes": "No requirements"
+      }
+    }
+  },
+  {
+    "index": 4625,
+    "id": 34772,
+    "name": "Painted shortbow",
+    "image": "Painted_shortbow.png",
+    "sources": {
+      "shops": {
+        "Yes": "No requirements"
+      }
+    }
+  },
+  {
+    "index": 4624,
+    "id": 34766,
+    "name": "Painted shortsword",
+    "image": "Painted_shortsword.png",
+    "sources": {
+      "shops": {
+        "Yes": "No requirements"
+      }
+    }
+  },
+  {
+    "index": 2770,
+    "id": 13173,
+    "name": "Partyhat set",
+    "image": "partyhat_set.png",
+    "tags": [
+      "itemset"
+    ],
+    "sources": {
+      "other": {
+        "Creating a set at the Grand Exchange": {
+          "notes": "Requires 6 party hats.",
+          "rule": {
+            "all": [
+              {
+                "has": 1038
+              },
+              {
+                "has": 1042
+              },
+              {
+                "has": 1040
+              },
+              {
+                "has": 1044
+              },
+              {
+                "has": 1046
+              },
+              {
+                "has": 1048
               }
             ]
           }

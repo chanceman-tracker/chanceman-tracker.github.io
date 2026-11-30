@@ -8231,9 +8231,14 @@ export const NPC_DATA = {
     },
     "Honey buzzard": {
         "wiki": "https://oldschool.runescape.wiki/w/Honey_buzzard",
-        "rule": ["canCompleteTheBirdsAndTheWasps"],
-        "skill": [],
-        "level": [],
+        "rule": {
+            "all": [
+                "canCompleteTheBirdsAndTheWasps",
+                "canBirdSnare"
+            ]
+        },
+        "skill": ["hunter"],
+        "level": [1],
         "tags": [],
         "f2p": false
     },
@@ -19158,6 +19163,19 @@ export const NPC_DATA = {
         },
         "skill": ["fishing"],
         "level": [86],
+        "tags": [],
+        "f2p": false
+    },
+    "Black honey buzzard": {
+        "wiki": "https://oldschool.runescape.wiki/w/Black_Honey_Buzzard",
+        "rule": {
+            "all": [
+                "canCompleteTheBirdsAndTheWasps",
+                "canBirdSnare"
+            ]
+        },
+        "skill": ["hunter"],
+        "level": [17],
         "tags": [],
         "f2p": false
     }
