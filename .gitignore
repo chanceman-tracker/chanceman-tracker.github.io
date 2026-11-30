@@ -23,3 +23,4 @@ dist-ssr
 *.sln
 *.sw?
 scripts/item-mapping-coverage-report.json
+scripts/.cache/
