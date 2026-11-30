@@ -24949,7 +24949,7 @@
     "sources": {
       "other": {
         "Degrading a Blood moon chestplate": {
-          "notes": "Degrading or dropping Blood moon chestplate.",
+          "notes": "Degrading Blood moon chestplate.",
           "rule": "hasObtainedBloodMoonChestplate"
         }
       }
@@ -24979,7 +24979,7 @@
     "sources": {
       "other": {
         "Degrading a Blood moon helm": {
-          "notes": "Degrading or dropping Blood moon helm.",
+          "notes": "Degrading Blood moon helm.",
           "rule": "hasObtainedBloodMoonHelm"
         }
       }
@@ -25009,7 +25009,7 @@
     "sources": {
       "other": {
         "Degrading some Blood moon tassets": {
-          "notes": "Degrading or dropping Blood moon tassets.",
+          "notes": "Degrading Blood moon tassets.",
           "rule": "hasObtainedBloodMoonTassets"
         }
       }
@@ -26791,7 +26791,7 @@
     "sources": {
       "other": {
         "Degrading a Blue moon chestplate": {
-          "notes": "Degrading or dropping Blue moon chestplate.",
+          "notes": "Degrading Blue moon chestplate.",
           "rule": "hasObtainedBlueMoonChestplate"
         }
       }
@@ -26821,7 +26821,7 @@
     "sources": {
       "other": {
         "Degrading a Blue moon helm": {
-          "notes": "Degrading or dropping Blue moon helm.",
+          "notes": "Degrading Blue moon helm.",
           "rule": "hasObtainedBlueMoonHelm"
         }
       }
@@ -26868,7 +26868,7 @@
     "sources": {
       "other": {
         "Degrading some Blue moon tassets": {
-          "notes": "Degrading or dropping Blue moon tassets.",
+          "notes": "Degrading Blue moon tassets.",
           "rule": "hasObtainedBlueMoonTassets"
         }
       }
@@ -56078,7 +56078,7 @@
     "sources": {
       "other": {
         "Degrading an Eclipse moon chestplate": {
-          "notes": "Degrading or dropping an Eclipse moon chestplate.",
+          "notes": "Degrading an Eclipse moon chestplate.",
           "rule": "hasObtainedEclipseMoonChestplate"
         }
       }
@@ -56108,7 +56108,7 @@
     "sources": {
       "other": {
         "Degrading an Eclipse moon helm": {
-          "notes": "Degrading or dropping an Eclipse moon helm.",
+          "notes": "Degrading an Eclipse moon helm.",
           "rule": "hasObtainedEclipseMoonHelm"
         }
       }
@@ -56138,7 +56138,7 @@
     "sources": {
       "other": {
         "Degrading some Eclipse moon tassets": {
-          "notes": "Degrading or dropping an Eclipse moon tassets.",
+          "notes": "Degrading an Eclipse moon tassets.",
           "rule": "hasObtainedEclipseMoonTassets"
         }
       }
