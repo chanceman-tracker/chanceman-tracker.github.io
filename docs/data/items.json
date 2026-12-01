@@ -41563,8 +41563,8 @@
         }
       },
       "other": {
-        "Cooking a Coconut milk": {
-          "notes": "Requires a Coconut, then go to Zahur or Wesley.",
+        "Making Coconut milk": {
+          "notes": "Requires a Coconut, then go to Wesley, and then to Zahur.",
           "rule": {
             "all": [
               {
