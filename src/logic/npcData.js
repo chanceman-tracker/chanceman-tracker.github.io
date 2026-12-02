@@ -11129,6 +11129,7 @@ export const NPC_DATA = {
     },
     "Ocean Man": {
         "wiki": "https://oldschool.runescape.wiki/w/Ocean_Man",
+        "note": "If you clickly quick Ocean Man after receiving the first drink, you'll get a second one.",
         "rule": ["canCompletePandemonium"],
         "skill": [],
         "level": [],

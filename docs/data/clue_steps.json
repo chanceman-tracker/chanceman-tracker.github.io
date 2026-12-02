@@ -5923,9 +5923,7 @@
                         "Ranged": 40,
                         "Defence": 20
                     },
-                    "quests": {
-                        "Observatory Quest": "completed"
-                    },
+                    "quests": {},
                     "items": [
                         {
                             "id": 1109,
