@@ -101,7 +101,6 @@ export function isNpcBlockedByFilters(npcName, ctx) {
     if (ctx.npcDropExclusionSet.has(npcName)) return true;
 
     if (f.isFreeToPlay && !npc.f2p) return true;
-    if (!f.allowOthersHouses && npc.tags?.includes("house")) return true;
     if (!hasSuperiors && npc.tags?.includes("superior")) return true;
     if (f.hideClue && npc.tags?.includes("clue")) return true;
     if (f.hideBosses && npc.tags?.includes("boss")) return true;

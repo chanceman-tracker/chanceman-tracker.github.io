@@ -15282,40 +15282,40 @@ export const NPC_DATA = {
     "Tool store 1": {
         "wiki": "https://oldschool.runescape.wiki/w/Tool_store_1",
         "rule": ["canMakeToolStore"],
-        "skill": [],
-        "level": [],
+        "skill": ["Construction"],
+        "level": [15],
         "tags": ["house"],
         "f2p": false
     },
     "Tool store 2": {
         "wiki": "https://oldschool.runescape.wiki/w/Tool_store_2",
         "rule": ["canMakeToolStore"],
-        "skill": [],
-        "level": [],
+        "skill": ["Construction"],
+        "level": [25],
         "tags": ["house"],
         "f2p": false
     },
     "Tool store 3": {
         "wiki": "https://oldschool.runescape.wiki/w/Tool_store_3",
         "rule": ["canMakeToolStore"],
-        "skill": [],
-        "level": [],
+        "skill": ["Construction"],
+        "level": [35],
         "tags": ["house"],
         "f2p": false
     },
     "Tool store 4": {
         "wiki": "https://oldschool.runescape.wiki/w/Tool_store_4",
         "rule": ["canMakeToolStore"],
-        "skill": [],
-        "level": [],
+        "skill": ["Construction"],
+        "level": [44],
         "tags": ["house"],
         "f2p": false
     },
     "Tool store 5": {
         "wiki": "https://oldschool.runescape.wiki/w/Tool_store_5",
         "rule": ["canMakeToolStore"],
-        "skill": [],
-        "level": [],
+        "skill": ["Construction"],
+        "level": [55],
         "tags": ["house"],
         "f2p": false
     },

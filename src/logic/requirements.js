@@ -1039,10 +1039,19 @@ export const REQUIREMENT_CHECKS = {
             && hasSkillLevel(ctx, "Construction", 55); //
     },
     canMakeToolStore(ctx) {
-        return has(ctx, 8794)  // Saw
-            && has(ctx, 2347)  // Hammer
-            && has(ctx, 8778) // Oak plank
-            && hasSkillLevel(ctx, "Construction", 15); //
+        console.log("canMakeToolStore was called");
+            const saw = has(ctx, 8794);
+    const hammer = has(ctx, 2347);
+    const oakPlank = has(ctx, 8778);
+
+    console.log("Tool store 3 requirement:", {
+        saw,
+        hammer,
+        oakPlank,
+        result: saw && hammer && oakPlank
+    });
+
+    return saw && hammer && oakPlank;
     },
     canMakeWoodenLarder(ctx) {
         return has(ctx, 8794) // Saw
