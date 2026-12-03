@@ -1039,19 +1039,9 @@ export const REQUIREMENT_CHECKS = {
             && hasSkillLevel(ctx, "Construction", 55); //
     },
     canMakeToolStore(ctx) {
-        console.log("canMakeToolStore was called");
-            const saw = has(ctx, 8794);
-    const hammer = has(ctx, 2347);
-    const oakPlank = has(ctx, 8778);
-
-    console.log("Tool store 3 requirement:", {
-        saw,
-        hammer,
-        oakPlank,
-        result: saw && hammer && oakPlank
-    });
-
-    return saw && hammer && oakPlank;
+    return has(ctx, 8794)  // Saw
+            && has(ctx, 2347)  // Hammer
+            && has(ctx, 8778)  // Oak plank
     },
     canMakeWoodenLarder(ctx) {
         return has(ctx, 8794) // Saw
@@ -3369,7 +3359,6 @@ function canCompleteANewLeaf(ctx) {
         hasNonBoostableSkillLevel(ctx, "Cooking", 35),
         hasNonBoostableSkillLevel(ctx, "Farming", 45),
         hasNonBoostableSkillLevel(ctx, "Herblore", 32),
-        has(ctx, 1965), // Cabbage
         has(ctx, 6032), // compost
         has(ctx, 227), // vial of water
         has(ctx, 952), // Spade
@@ -3388,7 +3377,11 @@ function canStartANewLeaf(ctx) {
         hasNonBoostableSkillLevel(ctx, "Cooking", 35),
         hasNonBoostableSkillLevel(ctx, "Farming", 45),
         hasNonBoostableSkillLevel(ctx, "Herblore", 32),
-        has(ctx, 1965), // Cabbage
+        has(ctx, 952), // Spade
+        has(ctx, 5324), // Cabbage seed
+        has(ctx, 5097), // rosemary seed
+        has(ctx, 5318), // potato seed
+        has(ctx, 5341), // rake
     ])
 }
 
