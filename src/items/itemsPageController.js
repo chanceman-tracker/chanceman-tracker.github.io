@@ -278,6 +278,7 @@ export async function initItemsPage() {
     const checkboxConfigs = [
         { id: "hideObtained", key: "hideObtained", defaultValue: true },
         { id: "onlyRolled", key: "onlyRolled", defaultValue: false },
+        { id: "onlyNotRolled", key: "onlyNotRolled", defaultValue: false },
         { id: "hideUnobtainable", key: "hideUnobtainable", defaultValue: true },
         { id: "hideClueRewardOnly", key: "hideClue", defaultValue: false, invalidate: true },
         { id: "allowOthersHouses", key: "allowOthersHouses", defaultValue: false, invalidate: true },
@@ -1341,6 +1342,7 @@ export async function initItemsPage() {
             search,
             hideObtained,
             onlyRolled,
+            onlyNotRolled,
             hideUnobtainable,
             hideClue,
             hasFlatpacks,
@@ -1392,6 +1394,7 @@ export async function initItemsPage() {
             if (!itemNameLower.includes(searchLower)) continue;
             if (hideObtained && obtainedSet.has(item.id)) continue;
             if (onlyRolled && !rolledSet.has(item.id)) continue;
+            if (onlyNotRolled && rolledSet.has(item.id)) continue;
             let isClueRewardOnly =
                 meta?.isClueRewardOnly ??
                 item.tags?.includes("clue-reward-only");

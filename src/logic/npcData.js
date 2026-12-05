@@ -660,6 +660,7 @@ export const NPC_DATA = {
     "Ancient chest": {
         "wiki": "https://oldschool.runescape.wiki/w/Ancient_chest",
         "rule": null,
+        "note": "Purple drop rates are artificially inflated, as there are too many variables to determine if you will get purple.",
         "skill": [],
         "level": [],
         "tags": ["raid"],

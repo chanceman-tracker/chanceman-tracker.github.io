@@ -3359,6 +3359,7 @@ function canCompleteANewLeaf(ctx) {
         hasNonBoostableSkillLevel(ctx, "Cooking", 35),
         hasNonBoostableSkillLevel(ctx, "Farming", 45),
         hasNonBoostableSkillLevel(ctx, "Herblore", 32),
+        has(ctx, 1965), // Cabbage
         has(ctx, 6032), // compost
         has(ctx, 227), // vial of water
         has(ctx, 952), // Spade

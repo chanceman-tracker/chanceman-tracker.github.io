@@ -7,6 +7,7 @@ let memory = {
         search: "",
         hideObtained: true,
         onlyRolled: false,
+        onlyNotRolled: false,
         hideUnobtainable: true,
         hideClue: true,
         hideHunterKit: false,
@@ -116,11 +117,15 @@ export const fileStore = {
             if (normalizedFilters.onlyRolled === undefined && loadedFilters.onlyUnlocked !== undefined) {
                 normalizedFilters.onlyRolled = loadedFilters.onlyUnlocked;
             }
+            if (normalizedFilters.onlyNotRolled === undefined && loadedFilters.onlyNotUnlocked !== undefined) {
+                normalizedFilters.onlyNotRolled = loadedFilters.onlyNotUnlocked;
+            }
             if (loadedFilters.itemSortByDroprate === undefined && loadedFilters.otherDropsSortByDroprate !== undefined) {
                 normalizedFilters.itemSortByDroprate = loadedFilters.otherDropsSortByDroprate;
             }
             delete normalizedFilters.hideRolled;
             delete normalizedFilters.onlyUnlocked;
+            delete normalizedFilters.onlyNotUnlocked;
             delete normalizedFilters.otherDropsSortByDroprate;
             delete normalizedFilters.hasSuperiors;
             delete normalizedFilters.isIronman;

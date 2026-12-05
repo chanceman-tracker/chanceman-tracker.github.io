@@ -76,6 +76,11 @@ export default async function ItemsPage() {
                 </label>
 
                 <label>
+                    <input type="checkbox" id="onlyNotRolled">
+                    Only not rolled
+                </label>
+
+                <label>
                     <input type="checkbox" id="hideUnobtainable">
                     Hide unobtainable
                 </label>
