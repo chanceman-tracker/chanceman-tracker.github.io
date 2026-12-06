@@ -25031,6 +25031,17 @@
       },
       "shops": {
         "Yes": "canCompleteSinsOfTheFather"
+      },
+      "other": {
+        "Filling an empty beer glass": {
+          "notes": "Use an empty beer glass on a Blood fountain.",
+          "rule": {
+            "all": [
+              {"has": 1919},
+              "canCompleteSinsOfTheFather"
+            ]
+            }
+          }
       }
     }
   },
@@ -167381,6 +167392,17 @@
         "Monumental chest": {
           "droprate": "3 × 1/15"
         }
+      },
+      "other": {
+        "Filling an empty vial": {
+          "notes": "Use an empty vial on a Blood fountain.",
+          "rule": {
+            "all": [
+              {"has": 229},
+              "canCompleteSinsOfTheFather"
+            ]
+            }
+          }
       }
     },
     "tags": [
