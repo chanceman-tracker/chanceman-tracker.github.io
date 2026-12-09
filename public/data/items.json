@@ -9431,7 +9431,44 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": {
+          "type": "tiered",
+          "basedOn": "Magic",
+          "tiers": [
+            {
+              "min": 1,
+              "max": 19,
+              "amount": 2
+            },
+            {
+              "min": 20,
+              "max": 39,
+              "amount": 3
+            },
+            {
+              "min": 40,
+              "max": 59,
+              "amount": 4
+            },
+            {
+              "min": 60,
+              "max": 79,
+              "amount": 5
+            },
+            {
+              "min": 80,
+              "max": 99,
+              "amount": 6
+            }
+          ]
+        }
+      }
     ]
   },
   {
@@ -9468,7 +9505,44 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": {
+          "type": "tiered",
+          "basedOn": "Magic",
+          "tiers": [
+            {
+              "min": 1,
+              "max": 19,
+              "amount": 2
+            },
+            {
+              "min": 20,
+              "max": 39,
+              "amount": 3
+            },
+            {
+              "min": 40,
+              "max": 59,
+              "amount": 4
+            },
+            {
+              "min": 60,
+              "max": 79,
+              "amount": 5
+            },
+            {
+              "min": 80,
+              "max": 99,
+              "amount": 6
+            }
+          ]
+        }
+      }
     ]
   },
   {
@@ -9525,7 +9599,44 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": {
+          "type": "tiered",
+          "basedOn": "Magic",
+          "tiers": [
+            {
+              "min": 1,
+              "max": 19,
+              "amount": 2
+            },
+            {
+              "min": 20,
+              "max": 39,
+              "amount": 3
+            },
+            {
+              "min": 40,
+              "max": 59,
+              "amount": 4
+            },
+            {
+              "min": 60,
+              "max": 79,
+              "amount": 5
+            },
+            {
+              "min": 80,
+              "max": 99,
+              "amount": 6
+            }
+          ]
+        }
+      }
     ]
   },
   {
@@ -9571,7 +9682,44 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": {
+          "type": "tiered",
+          "basedOn": "Magic",
+          "tiers": [
+            {
+              "min": 1,
+              "max": 19,
+              "amount": 2
+            },
+            {
+              "min": 20,
+              "max": 39,
+              "amount": 3
+            },
+            {
+              "min": 40,
+              "max": 59,
+              "amount": 4
+            },
+            {
+              "min": 60,
+              "max": 79,
+              "amount": 5
+            },
+            {
+              "min": 80,
+              "max": 99,
+              "amount": 6
+            }
+          ]
+        }
+      }
     ]
   },
   {
@@ -18139,7 +18287,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -18168,7 +18323,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -18214,7 +18376,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -18260,7 +18429,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -47875,7 +48051,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -47922,7 +48105,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -47969,7 +48159,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -48016,7 +48213,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -48063,7 +48267,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -48110,7 +48321,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -48157,7 +48375,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -48204,7 +48429,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -63496,7 +63728,59 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": {
+          "type": "tiered",
+          "basedOn": "Magic",
+          "tiers": [
+            {
+              "min": 1,
+              "max": 12,
+              "amount": 3
+            },
+            {
+              "min": 13,
+              "max": 24,
+              "amount": 4
+            },
+            {
+              "min": 25,
+              "max": 37,
+              "amount": 5
+            },
+            {
+              "min": 38,
+              "max": 49,
+              "amount": 6
+            },
+            {
+              "min": 50,
+              "max": 62,
+              "amount": 7
+            },
+            {
+              "min": 63,
+              "max": 74,
+              "amount": 8
+            },
+            {
+              "min": 75,
+              "max": 87,
+              "amount": 9
+            },
+            {
+              "min": 88,
+              "max": 99,
+              "amount": 10
+            }
+          ]
+        }
+      }
     ]
   },
   {
@@ -84490,7 +84774,69 @@
       }
     },
     "tags": [
-      "Magic"
+      "Magic",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": {
+          "type": "tiered",
+          "basedOn": "Magic",
+          "tiers": [
+            {
+              "min": 1,
+              "max": 9,
+              "amount": 1
+            },
+            {
+              "min": 10,
+              "max": 19,
+              "amount": 2
+            },
+            {
+              "min": 20,
+              "max": 29,
+              "amount": 3
+            },
+            {
+              "min": 30,
+              "max": 39,
+              "amount": 4
+            },
+            {
+              "min": 40,
+              "max": 49,
+              "amount": 5
+            },
+            {
+              "min": 50,
+              "max": 59,
+              "amount": 6
+            },
+            {
+              "min": 60,
+              "max": 69,
+              "amount": 7
+            },
+            {
+              "min": 70,
+              "max": 79,
+              "amount": 8
+            },
+            {
+              "min": 80,
+              "max": 89,
+              "amount": 9
+            },
+            {
+              "min": 90,
+              "max": 99,
+              "amount": 10
+            }
+          ]
+        }
+      }
     ]
   },
   {
@@ -98146,7 +98492,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 3
+      }
     ]
   },
   {
@@ -98178,7 +98531,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 3
+      }
     ]
   },
   {
@@ -98480,7 +98840,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -98511,7 +98878,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -98545,7 +98919,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -98579,7 +98960,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -98636,7 +99024,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -98690,7 +99085,14 @@
       }
     },
     "tags": [
-      "Potion"
+      "Potion",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": 4
+      }
     ]
   },
   {
@@ -138629,7 +139031,69 @@
       }
     },
     "tags": [
-      "Magic"
+      "Magic",
+      "Skill boosts"
+    ],
+    "boosts": [
+      {
+        "skill": "Magic",
+        "amount": {
+          "type": "tiered",
+          "basedOn": "Magic",
+          "tiers": [
+            {
+              "min": 1,
+              "max": 9,
+              "amount": 4
+            },
+            {
+              "min": 10,
+              "max": 19,
+              "amount": 5
+            },
+            {
+              "min": 20,
+              "max": 29,
+              "amount": 6
+            },
+            {
+              "min": 30,
+              "max": 39,
+              "amount": 7
+            },
+            {
+              "min": 40,
+              "max": 49,
+              "amount": 8
+            },
+            {
+              "min": 50,
+              "max": 59,
+              "amount": 9
+            },
+            {
+              "min": 60,
+              "max": 69,
+              "amount": 10
+            },
+            {
+              "min": 70,
+              "max": 79,
+              "amount": 11
+            },
+            {
+              "min": 80,
+              "max": 89,
+              "amount": 12
+            },
+            {
+              "min": 90,
+              "max": 99,
+              "amount": 13
+            }
+          ]
+        }
+      }
     ]
   },
   {
