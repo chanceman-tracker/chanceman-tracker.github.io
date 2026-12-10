@@ -1277,8 +1277,8 @@ export const REQUIREMENT_CHECKS = {
     canCompleteShadesOfMortton(ctx) {
         return canCompleteShadesOfMortton(ctx);
     },
-    canProgressInShadesOfMorttonForTimberBeam(ctx) {
-        return canProgressInShadesOfMorttonForTimberBeam(ctx);
+    canProgressInShadesOfMorttonForShop(ctx) {
+        return canProgressInShadesOfMorttonForShop(ctx);
     },
     canProgressInShadesOfMorttonForPyreLogs(ctx) {
         return canProgressInShadesOfMorttonForPyreLogs(ctx);
@@ -5414,135 +5414,7 @@ function canCompleteSecretsOfTheNorth(ctx) {
     ]);
 }
 
-
-function canCompleteShadesOfMortton(ctx) {
-    // Serum 207 ingredient alternatives.
-    addMissingItemOptionGroup(ctx, [
-        [95, 592],   // Tarromin potion (unf) + Ashes
-        [253, 3406]  // Tarromin + Unfinished potion
-    ]);
-
-    // Pyre log recipes:
-    // [pyre log ID, base log ID, sacred oil ID]
-    const pyreLogRecipes = [
-        [3438, 1511, 3434],   // Pyre logs: Logs + Sacred oil (2)
-        [3440, 1521, 3434],   // Oak
-        [10808, 10810, 3434], // Arctic
-
-        [3442, 1519, 3432],   // Willow
-        [6211, 6333, 3432],   // Teak
-        [3444, 1517, 3432],   // Maple
-        [6213, 6332, 3432],   // Mahogany
-
-        [31383, 32904, 3430], // Camphor
-        [3446, 1515, 3430],   // Yew
-        [31386, 32907, 3430], // Ironwood
-        [3448, 1513, 3430],   // Magic
-        [19672, 19669, 3430], // Redwood
-        [31389, 32910, 3430]  // Rosewood
-    ];
-
-    const pyreLogNames = {
-        1511: "Logs",
-        1521: "Oak",
-        10810: "Arctic",
-        1519: "Willow",
-        6333: "Teak",
-        1517: "Maple",
-        6332: "Mahogany",
-        32904: "Camphor",
-        1515: "Yew",
-        32907: "Ironwood",
-        1513: "Magic",
-        19669: "Redwood",
-        32910: "Rosewood"
-    };
-
-    // Only consider pyre logs that have been rolled but not obtained.
-    const availablePyreLogRecipes = pyreLogRecipes.filter(
-        ([pyreLogId]) => hasRolledButNotObtained(ctx, pyreLogId)
-    );
-
-    const oilOnlyGroups = new Map();
-    const pyreLogOptions = [];
-
-    for (const [, logsId, oilId] of availablePyreLogRecipes) {
-        const hasLogs = has(ctx, logsId);
-        const hasOil = has(ctx, oilId);
-
-        // Both ingredients are available.
-        if (hasLogs && hasOil) continue;
-
-        // Base logs available, but Sacred oil is missing.
-        // Group these by oil dose to avoid duplicate entries.
-        if (hasLogs && !hasOil) {
-            if (!oilOnlyGroups.has(oilId)) {
-                oilOnlyGroups.set(oilId, []);
-            }
-
-            oilOnlyGroups.get(oilId).push(
-                pyreLogNames[logsId] ?? `Logs ${logsId}`
-            );
-
-            continue;
-        }
-
-        // Sacred oil available, but base logs are missing.
-        if (!hasLogs && hasOil) {
-            pyreLogOptions.push([logsId]);
-            continue;
-        }
-
-        // Both base logs and Sacred oil are missing.
-        pyreLogOptions.push([logsId, oilId]);
-    }
-
-    // Consolidate missing Sacred oil requirements by dose.
-    const oilNames = {
-        3434: "Sacred oil(2)",
-        3432: "Sacred oil(3)",
-        3430: "Sacred oil(4)"
-    };
-
-    for (const [oilId, logNames] of oilOnlyGroups) {
-        const logDescription = logNames.length === 1
-            ? logNames[0]
-            : `${logNames.slice(0, -1).join(", ")} or ${logNames.at(-1)}`;
-
-        pyreLogOptions.push([
-            `${oilNames[oilId]} (for ${logDescription} logs)`
-        ]);
-    }
-
-    // Register all pyre log alternatives together.
-    if (pyreLogOptions.length) {
-        addMissingItemOptionGroup(ctx, pyreLogOptions);
-    }
-
-    // At least one rolled pyre log must be craftable.
-    const hasObtainablePyreLogs = availablePyreLogRecipes.some(
-        ([, logsId, oilId]) => has(ctx, logsId) && has(ctx, oilId)
-    );
-
-    return allTrue([
-        hasSkillLevel(ctx, "Crafting", 20),
-        hasSkillLevel(ctx, "Herblore", 15),
-        hasSkillLevel(ctx, "Firemaking", 5),
-        requiresQuest(ctx, "canCompletePriestInPeril", canCompletePriestInPeril), //
-        (hasRolledButNotObtained(ctx, 3410) || has(ctx, 3410)), // Serum 207 (3)
-        ((has(ctx, 95) && has(ctx, 592)) || (has(ctx, 253) && has(ctx, 3406))), // Tarromin potion (unf)+Ashes or tarromin+unfinished potion (Serum 207 ingredients)
-        has(ctx, 590), // Tinderbox
-        hasAnyItems(ctx, [2347, 3678]), // Hammer / Flamtaer hammer
-        hasObtainablePyreLogs,
-        has(ctx, 3396), // Loar remains
-        (hasRolledButNotObtained(ctx, 8837) || has(ctx, 8837)), // Timber beams
-        has(ctx, 3420), // Limestone bricks
-        has(ctx, 1941)  // Swamp paste
-    ]);
-}
-
-
-function canProgressInShadesOfMorttonForTimberBeam(ctx) {
+function canProgressInShadesOfMorttonForShop(ctx) {
     return allTrue([
         hasSkillLevel(ctx, "Crafting", 20),
         hasSkillLevel(ctx, "Herblore", 15),
@@ -5555,16 +5427,151 @@ function canProgressInShadesOfMorttonForTimberBeam(ctx) {
 
 function canProgressInShadesOfMorttonForPyreLogs(ctx) {
     return allTrue([
-        hasSkillLevel(ctx, "Crafting", 20),
-        hasSkillLevel(ctx, "Herblore", 15),
-        hasSkillLevel(ctx, "Firemaking", 5),
-        requiresQuest(ctx, "canCompletePriestInPeril", canCompletePriestInPeril), //
-        (hasRolledButNotObtained(ctx, 3410) || has(ctx, 3410)), // Serum 207 (3)
-        ((has(ctx, 95)&&has(ctx, 592))||(has(ctx, 253)&&has(ctx, 3406))), // Tarromin potion (unf)+Ashes or tarromin+unfinished potion
+        canProgressInShadesOfMorttonForShop(ctx), // see above function
         hasAnyItems(ctx, [2347, 3678]), // hammer/flamtaer hammer
         (hasRolledButNotObtained(ctx, 8837) || has(ctx, 8837)), // Timber beams
         has(ctx, 3420), // Limestone bricks
         has(ctx, 1941), // Swamp paste
+    ]);
+}
+
+function canCompleteShadesOfMortton(ctx) {
+    // Serum 207 item group
+    addMissingItemOptionGroup(ctx, [
+        [95, 592],   // Tarromin potion (unf) + Ashes
+        [253, 3406]  // Tarromin + Unfinished potion
+    ]);
+
+    // [pyre log ID, base log ID, Sacred oil ID, log name]
+    const recipes = [
+        [3438, 1511, 3434, "Logs"],
+        [3440, 1521, 3434, "Oak"],
+        [10808, 10810, 3434, "Arctic"],
+
+        [3442, 1519, 3432, "Willow"],
+        [6211, 6333, 3432, "Teak"],
+        [3444, 1517, 3432, "Maple"],
+        [6213, 6332, 3432, "Mahogany"],
+
+        [31383, 32904, 3430, "Camphor"],
+        [3446, 1515, 3430, "Yew"],
+        [31386, 32907, 3430, "Ironwood"],
+        [3448, 1513, 3430, "Magic"],
+        [19672, 19669, 3430, "Redwood"],
+        [31389, 32910, 3430, "Rosewood"]
+    ];
+
+    const oilNames = {
+        3434: "Sacred oil(2)",
+        3432: "Sacred oil(3)",
+        3430: "Sacred oil(4)"
+    };
+
+    // Only include pyre logs that have been rolled but not obtained.
+    const availableRecipes = recipes.filter(
+        ([pyreLogId, logsId]) =>
+            hasRolledButNotObtained(ctx, pyreLogId) &&
+            (has(ctx, logsId) || hasRolledButNotObtained(ctx, logsId))
+    );
+
+    function canObtainSacredOil(oilId) {
+        return (
+            has(ctx, oilId) ||
+            hasRolledButNotObtained(ctx, oilId)
+        );
+    }
+
+    // Group available recipes by Sacred oil dose.
+    const recipesByOil = new Map();
+
+    for (const recipe of availableRecipes) {
+        const [, logsId, oilId, logName] = recipe;
+
+        if (!recipesByOil.has(oilId)) {
+            recipesByOil.set(oilId, []);
+        }
+
+        recipesByOil.get(oilId).push({
+            logsId,
+            logName
+        });
+    }
+
+    const pyreLogOptions = [];
+
+    // Suppress base logs for every rolled pyre log, even when those base logs themselves have not been rolled.
+    const pyreIngredientIds = new Set();
+
+    for (const [pyreLogId, logsId] of recipes) {
+        if (hasRolledButNotObtained(ctx, pyreLogId)) {
+            pyreIngredientIds.add(logsId);
+        }
+    }
+
+    for (const [oilId, oilRecipes] of recipesByOil) {
+        pyreIngredientIds.add(oilId);
+
+        // If the oil is not obtainable, show the available log types
+        // as alternatives for obtaining it.
+        if (!canObtainSacredOil(oilId)) {
+            const logNames = oilRecipes.map(({ logName }) => logName);
+
+            if (logNames.length) {
+                const description = logNames.length === 1
+                    ? logNames[0]
+                    : `${logNames.slice(0, -1).join(", ")} or ${logNames.at(-1)}`;
+
+                pyreLogOptions.push([
+                    `${oilNames[oilId]} (for ${description} logs)`
+                ]);
+            }
+
+            continue;
+        }
+
+        // If at least one eligible base log is already owned,
+        // that recipe is sufficient. Other logs of this dose
+        // are optional alternatives and should not be listed.
+        const hasOwnedLogOption = oilRecipes.some(({ logsId }) =>
+            has(ctx, logsId)
+        );
+
+        if (hasOwnedLogOption) continue;
+
+        // No eligible base log is owned, so show the missing
+        // rolled logs as alternatives.
+        for (const { logsId } of oilRecipes) {
+            pyreLogOptions.push([logsId]);
+        }
+    }
+
+    // Mark pyre ingredients as represented by the grouped alternatives.
+    // getMissingItems() will exclude them even if another requirement adds them to the ordinary missing-item set later.
+    if (ctx?.missing) {
+        if (!ctx.missing.suppressedItemIds) {
+            ctx.missing.suppressedItemIds = new Set();
+        }
+
+        for (const id of pyreIngredientIds) {
+            ctx.missing.suppressedItemIds.add(String(id));
+        }
+    }
+
+    // Register all pyre log alternatives as one group.
+    if (pyreLogOptions.length) {
+        addMissingItemOptionGroup(ctx, pyreLogOptions);
+    }
+
+    // At least one rolled pyre log must already be craftable.
+    const hasObtainablePyreLogs = availableRecipes.some(
+        ([, logsId, oilId]) =>
+            has(ctx, logsId) && canObtainSacredOil(oilId)
+    );
+
+    return allTrue([
+        canProgressInShadesOfMorttonForPyreLogs(ctx), // see above function
+        hasObtainablePyreLogs,
+        has(ctx, 3396), // Loar remains
     ]);
 }
 

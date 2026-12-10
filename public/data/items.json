@@ -96760,7 +96760,7 @@
         }
       },
       "shops": {
-        "Yes": "canProgressInShadesOfMorttonForTimberBeam"
+        "Yes": "canProgressInShadesOfMorttonForShop"
       }
     },
     "tags": [
@@ -114681,7 +114681,7 @@
         }
       },
       "shops": {
-        "Yes": "canCompleteShadesOfMortton"
+        "Yes": "canProgressInShadesOfMorttonForShop"
       },
       "other": {
         "Decanting a potion": {
@@ -159917,7 +159917,7 @@
     "image": "timber_beam.png",
     "sources": {
       "shops": {
-        "Yes": "canProgressInShadesOfMorttonForTimberBeam"
+        "Yes": "canProgressInShadesOfMorttonForShop"
       }
     }
   },

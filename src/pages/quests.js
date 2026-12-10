@@ -97,6 +97,7 @@ function findRequirementFn(questName) {
     return { fn: null, expectedNames: candidates.map(buildExpectedRequirementName) };
 }
 
+
 function getMissingItems(ctx, itemsById) {
     const missing = {
         skills: [],
@@ -119,13 +120,20 @@ function getMissingItems(ctx, itemsById) {
 
     const itemGroupIds = new Set();
 
+    const suppressedItemIds = new Set(
+        [...(ctx?.missing?.suppressedItemIds ?? [])].map(String)
+    );
+
     if (Array.isArray(ctx?.missing?.itemGroups)) {
         missing.itemGroups = ctx.missing.itemGroups
             .map(group => {
                 if (Array.isArray(group)) {
+                    // Track all original IDs, including obtained ones.
+                    group.forEach(id => itemGroupIds.add(id));
+
                     const remaining = group.filter(id => !obtainedIds.has(id));
 
-                    remaining.forEach(id => itemGroupIds.add(id));
+                    if (!remaining.length) return null;
 
                     return remaining.map(id =>
                         typeof id === "string"
@@ -135,18 +143,29 @@ function getMissingItems(ctx, itemsById) {
                 }
 
                 if (group?.options) {
+                    // Track all IDs before filtering obtained items.
+                    group.options.forEach(option => {
+                        option.forEach(id => itemGroupIds.add(id));
+                    });
+
                     const remainingOptions = group.options
                         .map(option => option.filter(id => !obtainedIds.has(id)))
                         .filter(option => option.length > 0);
 
                     if (!remainingOptions.length) return null;
 
-                    remainingOptions.forEach(option => {
-                        option.forEach(id => itemGroupIds.add(id));
-                    });
+                    // Deduplicate alternatives after filtering.
+                    const uniqueOptions = [
+                        ...new Map(
+                            remainingOptions.map(option => [
+                                option.slice().sort().join(","),
+                                option
+                            ])
+                        ).values()
+                    ];
 
                     return {
-                        options: remainingOptions.map(option =>
+                        options: uniqueOptions.map(option =>
                             option.map(id =>
                                 typeof id === "string"
                                     ? id
@@ -163,20 +182,27 @@ function getMissingItems(ctx, itemsById) {
 
     if (ctx?.missing?.items?.size) {
         for (const id of ctx.missing.items) {
+            // Skip ingredients already represented by an option group.
             if (itemGroupIds.has(id)) continue;
-            missing.items.push(itemsById.get(id) ?? `Item ${id}`);
+
+            // Skip ingredients represented by the pyre-log alternatives.
+            if (suppressedItemIds.has(String(id))) continue;
+
+            missing.items.push(
+                itemsById.get(id) ?? `Item ${id}`
+            );
         }
+
         missing.items.sort((a, b) => a.localeCompare(b));
     }
 
     if (Array.isArray(ctx?.missing?.prereqQuests)) {
-        missing.prereqQuests = [...ctx.missing.prereqQuests].sort((a, b) => a.localeCompare(b));
+        missing.prereqQuests = [...ctx.missing.prereqQuests]
+            .sort((a, b) => a.localeCompare(b));
     }
 
     return missing;
 }
-
-
 
 function renderQuestMissing(missing) {
     const prereqQuests = Array.isArray(missing?.prereqQuests) ? missing.prereqQuests : [];
