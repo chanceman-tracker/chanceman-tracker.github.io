@@ -106,37 +106,61 @@ function getMissingItems(ctx, itemsById) {
         questPointsRequired: ctx?.missing?.questPointsRequired ?? 0,
         questPointsCurrent: ctx?.missing?.questPointsCurrent
     };
+
     if (Array.isArray(ctx?.missing?.skills) && ctx.missing.skills.length) {
         missing.skills = [...ctx.missing.skills].sort((a, b) => a.localeCompare(b));
     }
+
+    const obtainedIds = new Set(
+        (ctx?.obtained || []).map(item =>
+            typeof item === "object" ? item.id : item
+        )
+    );
+
     const itemGroupIds = new Set();
+
     if (Array.isArray(ctx?.missing?.itemGroups)) {
-        missing.itemGroups = ctx.missing.itemGroups.map((group) => {
-            if (Array.isArray(group)) {
-                for (const id of group) {
-                    itemGroupIds.add(id);
-                }
-                return group.map((id) => typeof id === "string"
-                    ? id
-                    : (itemsById.get(id) ?? `Item ${id}`));
-            }
-            if (group?.options) {
-                for (const option of group.options) {
-                    if (option.length === 1) {
-                        itemGroupIds.add(option[0]);
-                    }
-                }
-                return {
-                    options: group.options.map((option) =>
-                        option.map((id) => typeof id === "string"
+        missing.itemGroups = ctx.missing.itemGroups
+            .map(group => {
+                if (Array.isArray(group)) {
+                    const remaining = group.filter(id => !obtainedIds.has(id));
+
+                    remaining.forEach(id => itemGroupIds.add(id));
+
+                    return remaining.map(id =>
+                        typeof id === "string"
                             ? id
-                            : (itemsById.get(id) ?? `Item ${id}`))
-                    )
-                };
-            }
-            return [];
-        });
+                            : (itemsById.get(id) ?? `Item ${id}`)
+                    );
+                }
+
+                if (group?.options) {
+                    const remainingOptions = group.options
+                        .map(option => option.filter(id => !obtainedIds.has(id)))
+                        .filter(option => option.length > 0);
+
+                    if (!remainingOptions.length) return null;
+
+                    remainingOptions.forEach(option => {
+                        option.forEach(id => itemGroupIds.add(id));
+                    });
+
+                    return {
+                        options: remainingOptions.map(option =>
+                            option.map(id =>
+                                typeof id === "string"
+                                    ? id
+                                    : (itemsById.get(id) ?? `Item ${id}`)
+                            )
+                        )
+                    };
+                }
+
+                return null;
+            })
+            .filter(Boolean);
     }
+
     if (ctx?.missing?.items?.size) {
         for (const id of ctx.missing.items) {
             if (itemGroupIds.has(id)) continue;
@@ -144,11 +168,15 @@ function getMissingItems(ctx, itemsById) {
         }
         missing.items.sort((a, b) => a.localeCompare(b));
     }
+
     if (Array.isArray(ctx?.missing?.prereqQuests)) {
         missing.prereqQuests = [...ctx.missing.prereqQuests].sort((a, b) => a.localeCompare(b));
     }
+
     return missing;
 }
+
+
 
 function renderQuestMissing(missing) {
     const prereqQuests = Array.isArray(missing?.prereqQuests) ? missing.prereqQuests : [];
@@ -236,7 +264,7 @@ export default async function QuestsPage() {
     if (!fileStore.player) {
         return `
             <h1>Quests</h1>
-            <p>Please upload your files and player name on the Upload page first.</p>
+            <p>Please upload your files and player name on the Upload page first or open the tracker through the Chanceman Tracker Sync plugin.</p>
         `;
     }
 

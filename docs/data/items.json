@@ -13375,7 +13375,7 @@
               {
                 "has": 3434
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }
@@ -37250,7 +37250,7 @@
               {
                 "has": 3430
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }
@@ -90263,7 +90263,7 @@
               {
                 "has": 3430
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }
@@ -96760,7 +96760,7 @@
         }
       },
       "shops": {
-        "Yes": "canCompleteShadesOfMortton"
+        "Yes": "canProgressInShadesOfMorttonForTimberBeam"
       }
     },
     "tags": [
@@ -99112,7 +99112,7 @@
               {
                 "has": 3430
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }
@@ -100256,7 +100256,7 @@
               {
                 "has": 3432
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }
@@ -101006,7 +101006,7 @@
               {
                 "has": 3432
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }
@@ -113524,7 +113524,7 @@
               {
                 "has": 3434
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }
@@ -122218,7 +122218,7 @@
               {
                 "has": 3434
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }
@@ -127162,7 +127162,7 @@
               {
                 "has": 3430
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }
@@ -129264,7 +129264,7 @@
               {
                 "has": 3430
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }
@@ -140305,7 +140305,8 @@
                 "skill": "Herblore",
                 "level": 15
               },
-              "canCompleteShadesOfMortton"
+              "canCompleteDruidicRitual",
+              "canCompletePriestInPeril"
             ]
           }
         },
@@ -158415,15 +158416,12 @@
               {
                 "has": 3432
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }
       }
-    },
-    "tags": [
-      "Hunter"
-    ]
+    }
   },
   {
     "index": 3904,
@@ -159919,7 +159917,7 @@
     "image": "timber_beam.png",
     "sources": {
       "shops": {
-        "Yes": "canCompleteShadesOfMortton"
+        "Yes": "canProgressInShadesOfMorttonForTimberBeam"
       }
     }
   },
@@ -172371,7 +172369,7 @@
               {
                 "has": 3432
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }
@@ -175563,7 +175561,7 @@
               {
                 "has": 3430
               },
-              "canCompleteShadesOfMortton"
+              "canProgressInShadesOfMorttonForPyreLogs"
             ]
           }
         }

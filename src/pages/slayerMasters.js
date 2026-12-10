@@ -5,7 +5,7 @@ import { NPC_DATA } from "../logic/npcData.js";
 const SLAYER_RULE_LABELS = {
     canAssignWaterfiendsBarbarianFiremaking1: "Barbarian firemaking 1 completed",
     hasAntiDragonShieldForDragonSlayerTasks: "Obtained Anti-dragon shield",
-    canReachWyrmsTask: "Any of: Granite boots / Boots of stone / Boots of brimstone, access to the Charred Dungeon, or can start Perilous Moons and reach Wyrmlings",
+    canReachWyrmsTask: "Any of: Granite boots / Boots of stone / Boots of brimstone, access to the Charred Dungeon, or can progress in Perilous Moons (Hammer, Saw, Earth talisman, Water talisman) to reach Wyrmlings",
     canReachAbyssalSire: "Can reach Abyssal Sire area",
     canReachTrollheim: "Can reach Trollheim",
     canAccessWyrmscraigIsland: "Can access Wyrmscraig Island",
