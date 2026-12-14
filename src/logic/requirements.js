@@ -5425,11 +5425,12 @@ function canProgressInShadesOfMorttonForShop(ctx) {
     ]);
 }
 
+
 function canProgressInShadesOfMorttonForPyreLogs(ctx) {
     return allTrue([
         canProgressInShadesOfMorttonForShop(ctx), // see above function
         hasAnyItems(ctx, [2347, 3678]), // hammer/flamtaer hammer
-        (hasRolledButNotObtained(ctx, 8837) || has(ctx, 8837)), // Timber beams
+        ((hasRolledButNotObtained(ctx, 8837) || has(ctx, 8837))||has(ctx, 960)), // Timber beams or wooden planks
         has(ctx, 3420), // Limestone bricks
         has(ctx, 1941), // Swamp paste
     ]);

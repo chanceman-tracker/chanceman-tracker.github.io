@@ -2322,7 +2322,7 @@
     "sources": {
       "other": {
         "Crafting chainshot cannonball": {
-          "notes": "Requires completion of Pandemonium, adamant cannonball and a chain.",
+          "notes": "Requires completion of Pandemonium, adamant cannonball, a chain, and level 75 Smithing.",
           "rule": {
             "all": [
               "canCompletePandemonium",
@@ -2331,6 +2331,10 @@
               },
               {
                 "has": 32886
+              },
+              {
+                "skill": "Smithing",
+                "level": 75
               }
             ]
           }
@@ -31979,7 +31983,7 @@
     "sources": {
       "other": {
         "Crafting chainshot cannonball": {
-          "notes": "Requires completion of Pandemonium, bronze cannonball and a chain.",
+          "notes": "Requires completion of Pandemonium, bronze cannonball, a chain, and level 5 Smithing.",
           "rule": {
             "all": [
               "canCompletePandemonium",
@@ -31988,6 +31992,10 @@
               },
               {
                 "has": 32886
+              },
+              {
+                "skill": "Smithing",
+                "level": 5
               }
             ]
           }
@@ -35173,9 +35181,6 @@
         "Chest (Dorgesh-Kaan Average) Zanik's house": {
           "droprate": "1/23"
         }
-      },
-      "shops": {
-        "Yes": "canCompleteDeathToTheDorgeshuun"
       },
       "spawns": {
         "Yes": "canCompleteSinsOfTheFather"
@@ -86974,7 +86979,7 @@
     "sources": {
       "other": {
         "Crafting chainshot cannonball": {
-          "notes": "Requires completion of Pandemonium, iron cannonball and a chain.",
+          "notes": "Requires completion of Pandemonium, iron cannonball, a chain, and level 20 Smithing.",
           "rule": {
             "all": [
               "canCompletePandemonium",
@@ -86983,6 +86988,10 @@
               },
               {
                 "has": 32886
+              },
+              {
+                "skill": "Smithing",
+                "level": 20
               }
             ]
           }
@@ -105013,7 +105022,7 @@
     "sources": {
       "other": {
         "Crafting chainshot cannonball": {
-          "notes": "Requires completion of Pandemonium, mithril cannonball and a chain.",
+          "notes": "Requires completion of Pandemonium, mithril cannonball, a chain, and level 55 Smithing.",
           "rule": {
             "all": [
               "canCompletePandemonium",
@@ -105022,6 +105031,10 @@
               },
               {
                 "has": 32886
+              },
+              {
+                "skill": "Smithing",
+                "level": 55
               }
             ]
           }
@@ -131316,7 +131329,7 @@
     "sources": {
       "other": {
         "Crafting chainshot cannonball": {
-          "notes": "Requires completion of Pandemonium, rune cannonball and a chain.",
+          "notes": "Requires completion of Pandemonium, rune cannonball, a chain, and level 90 Smithing.",
           "rule": {
             "all": [
               "canCompletePandemonium",
@@ -131325,6 +131338,10 @@
               },
               {
                 "has": 32886
+              },
+              {
+                "skill": "Smithing",
+                "level": 90
               }
             ]
           }
@@ -148485,7 +148502,7 @@
     "sources": {
       "other": {
         "Crafting chainshot cannonball": {
-          "notes": "Requires completion of Pandemonium, steel cannonball and a chain.",
+          "notes": "Requires completion of Pandemonium, steel cannonball, a chain, and level 35 Smithing.",
           "rule": {
             "all": [
               "canCompletePandemonium",
@@ -148494,6 +148511,10 @@
               },
               {
                 "has": 32886
+              },
+              {
+                "skill": "Smithing",
+                "level": 35
               }
             ]
           }
