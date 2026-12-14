@@ -15,8 +15,33 @@ function escapeHtml(value) {
         .replace(/"/g, "&quot;");
 }
 
+function computeCombatLevel(levels = {}) {
+    const attack = Number(levels.Attack || 1);
+    const strength = Number(levels.Strength || 1);
+    const defence = Number(levels.Defence || 1);
+    const hitpoints = Number(levels.Hitpoints || 10);
+    const prayer = Number(levels.Prayer || 1);
+    const ranged = Number(levels.Ranged || 1);
+    const magic = Number(levels.Magic || 1);
+
+    const base = 0.25 * (
+        defence + hitpoints + Math.floor(prayer / 2)
+    );
+
+    const melee = 0.325 * (attack + strength);
+    const ranger = 0.325 * Math.floor(ranged * 1.5);
+    const mage = 0.325 * Math.floor(magic * 1.5);
+
+    return Math.floor(
+        base + Math.max(melee, ranger, mage)
+    );
+}
+
 function hasSkillRequirement(ctx, skill, level) {
-    const current = ctx.player?.levels?.[skill];
+    const current = skill === "Combat"
+        ? computeCombatLevel(ctx.player?.levels)
+        : ctx.player?.levels?.[skill];
+
     return typeof current === "number" && current >= level;
 }
 

@@ -101,22 +101,33 @@ function addMissingItemGroup(ctx, ids) {
     ctx.missing.itemGroupKeys.add(key);
     ctx.missing.itemGroups.push(ids);
 }
-function addMissingItemOptionGroup(ctx, options) {
+
+function addMissingItemOptionGroup(ctx, options, settings = {}) {
     if (!ctx?.missing || !shouldTrackMissing(ctx)) return;
+
     if (!ctx.missing.itemGroups) {
         ctx.missing.itemGroups = [];
     }
+
     if (!ctx.missing.itemGroupKeys) {
         ctx.missing.itemGroupKeys = new Set();
     }
+
     const normalized = options
-        .map((option) => [...option].map((entry) => String(entry)).sort().join(","))
+        .map(option => [...option].map(entry => String(entry)).sort().join(","))
         .sort()
         .join("|");
-    const key = `options:${normalized}`;
+
+    const filterObtained = settings.filterObtained === true;
+    const key = `options:${normalized}:${filterObtained}`;
+
     if (ctx.missing.itemGroupKeys.has(key)) return;
+
     ctx.missing.itemGroupKeys.add(key);
-    ctx.missing.itemGroups.push({ options });
+    ctx.missing.itemGroups.push({
+        options,
+        filterObtained
+    });
 }
 
 const ELEMENTAL_RUNE_ELEMENTS = ["air", "water", "earth", "fire"];
@@ -3632,23 +3643,90 @@ function canCompleteBiohazard(ctx) {
     ]);
 }
 
+
 function canCompleteBlackKnightsFortress(ctx) {
+    const hasItemUntracked = id =>
+        hasItem(ctx, id, { trackMissing: false });
+
+    const hasAnyUntracked = ids =>
+        ids.some(hasItemUntracked);
+
+    // Original equipment route
+    const originalRoute = [
+        [1101], // Iron chainbody
+        [1139], // Bronze med helm
+    ];
+
+    // Alternative black armour route
+    const blackFullHelms = [
+        1165, // Black full helm
+        2595, // Black full helm (g)
+        2587, // Black full helm (t)
+    ];
+
+    const blackPlatebodies = [
+        1125, // Black platebody
+        2591, // Black platebody (g)
+        2583, // Black platebody (t)
+    ];
+
+    const blackPlatelegs = [
+        1077, // Black platelegs
+        2593, // Black platelegs (g)
+        2589, // Black platelegs (t)
+        1089, // Black plateskirt
+        3472, // Black plateskirt (g)
+        3473, // Black plateskirt (t)
+    ];
+
+    const blackKnightRoute = [
+        blackFullHelms,
+        blackPlatebodies,
+        blackPlatelegs,
+    ];
+
+    // Check whether either complete equipment route is satisfied.
+    const hasRoute = groups =>
+        groups.every(group => hasAnyUntracked(group));
+
+    const originalComplete = hasRoute(originalRoute);
+    const blackKnightComplete = hasRoute(blackKnightRoute);
+
+    // Build the remaining requirements for each incomplete route.
+    // Each returned combination represents items that must ALL be obtained.
+    const getMissingCombinations = groups => {
+        let combinations = [[]];
+
+        for (const group of groups) {
+            if (hasAnyUntracked(group)) continue;
+
+            const next = [];
+
+            for (const combination of combinations) {
+                for (const id of group) {
+                    next.push([...combination, id]);
+                }
+            }
+
+            combinations = next;
+        }
+
+        return combinations;
+    };
+
+    if (!originalComplete && !blackKnightComplete) {
+        const alternatives = [
+            ...getMissingCombinations(originalRoute),
+            ...getMissingCombinations(blackKnightRoute),
+        ];
+
+        addMissingItemOptionGroup(ctx, alternatives);
+    }
+
     return allTrue([
-        hasQuestPoints(ctx, 12), //
+        hasQuestPoints(ctx, 12),
         has(ctx, 1965), // Cabbage
-        (
-            // Original route: bronze med helm + iron chainbody
-            (
-                has(ctx, 1101) // Iron chainbody
-                && has(ctx, 1139) // Bronze med helm
-            )
-            // Alternative route: any black full helm + platebody + platelegs (including (t)/(g))
-            || (
-                hasAnyItems(ctx, [1165, 2595, 2587]) // Black full helm / (g) / (t)
-                && hasAnyItems(ctx, [1125, 2591, 2583]) // Black platebody / (g) / (t)
-                && hasAnyItems(ctx, [1077, 2593, 2585]) // Black platelegs / (g) / (t)
-            )
-        ),
+        originalComplete || blackKnightComplete,
     ]);
 }
 
@@ -4680,7 +4758,15 @@ function canCompleteLostCity(ctx) {
     ]);
 }
 
+
 function canCompleteLunarDiplomacy(ctx) {
+    // Bullseye lantern alternatives:
+    // Either an assembled lantern, or the materials to light one.
+    addMissingItemOptionGroup(ctx, [
+        [4548],           // Bullseye lantern
+        [4546, 1939, 590] // Unf lantern + Swamp tar + Tinderbox
+    ]);
+
     return allTrue([
         hasNonBoostableSkillLevel(ctx, "Herblore", 5),
         hasNonBoostableSkillLevel(ctx, "Crafting", 61),
@@ -4689,33 +4775,36 @@ function canCompleteLunarDiplomacy(ctx) {
         hasNonBoostableSkillLevel(ctx, "Magic", 65),
         hasNonBoostableSkillLevel(ctx, "Mining", 60),
         hasNonBoostableSkillLevel(ctx, "Woodcutting", 55),
-        requiresQuest(ctx, "canCompleteTheFremennikTrials", canCompleteTheFremennikTrials), //
-        requiresQuest(ctx, "canCompleteLostCity", canCompleteLostCity), //
-        requiresQuest(ctx, "canCompleteRuneMysteries", canCompleteRuneMysteries), //
-        requiresQuest(ctx, "canCompleteShiloVillage", canCompleteShiloVillage), //
-        has(ctx, 590), // Tinderbox
-        has(ctx, 249), // Guam leaf
-        has(ctx, 251), // Marrentill
-        has(ctx, 233), // Pestle and mortar
+
+        requiresQuest(ctx, "canCompleteTheFremennikTrials", canCompleteTheFremennikTrials),
+        requiresQuest(ctx, "canCompleteLostCity", canCompleteLostCity),
+        requiresQuest(ctx, "canCompleteRuneMysteries", canCompleteRuneMysteries),
+        requiresQuest(ctx, "canCompleteShiloVillage", canCompleteShiloVillage),
+
+        has(ctx, 590),  // Tinderbox
+        has(ctx, 249),  // Guam leaf
+        has(ctx, 251),  // Marrentill
+        has(ctx, 233),  // Pestle and mortar
         has(ctx, 2347), // Hammer
-        has(ctx, 952), // Spade
-        (has(ctx, 4548) // Bullseye lantern
-            || (
-                has(ctx, 4546) && // Bullseye lantern (unf)
-                has(ctx, 1939) && // Swamp tar 
-                has(ctx, 1607) && // Sapphire
-                has(ctx, 590) // Tinderbox
-            )
+        has(ctx, 952),  // Spade
+
+        has(ctx, 4548) || (
+            has(ctx, 4546) &&
+            has(ctx, 1939) &&
+            has(ctx, 590)
         ),
-        hasUsableAxe(ctx), //
-        hasUsablePickaxe(ctx), //
-        (canDoGuardiansOfTheRift(ctx) //
-            || requiresQuest(ctx, "canCompleteEnterTheAbyss", canCompleteEnterTheAbyss) //
-            || (
-                hasAnyItems(ctx, [1438, 5527]) // Air talisman or Air tiara
-                && hasAnyItems(ctx, [1444, 5531]) // Water talisman or Water tiara
-                && hasAnyItems(ctx, [1440, 5535]) // Earth talisman or Earth tiara
-                && hasAnyItems(ctx, [1442, 5537]) // Fire talisman or Fire tiara
+
+        hasUsableAxe(ctx),
+        hasUsablePickaxe(ctx),
+
+        (
+            canDoGuardiansOfTheRift(ctx) ||
+            requiresQuest(ctx, "canCompleteEnterTheAbyss", canCompleteEnterTheAbyss) ||
+            (
+                hasAnyItems(ctx, [1438, 5527]) &&
+                hasAnyItems(ctx, [1444, 5531]) &&
+                hasAnyItems(ctx, [1440, 5535]) &&
+                hasAnyItems(ctx, [1442, 5537])
             )
         ),
     ]);
@@ -5558,9 +5647,11 @@ function canCompleteShadesOfMortton(ctx) {
         }
     }
 
-    // Register all pyre log alternatives as one group.
+    // Register pyre log alternatives, filtering already-obtained ingredients.
     if (pyreLogOptions.length) {
-        addMissingItemOptionGroup(ctx, pyreLogOptions);
+        addMissingItemOptionGroup(ctx, pyreLogOptions, {
+            filterObtained: true
+        });
     }
 
     // At least one rolled pyre log must already be craftable.

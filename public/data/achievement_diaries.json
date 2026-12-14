@@ -4486,15 +4486,14 @@
                     "name": "Be assigned a Slayer task by the Slayer Master in Shilo Village.",
                     "requirements": {
                         "skills": {
-                            "Slayer": 50
+                            "Slayer": 50,
+                            "Combat": 100
                         },
                         "quests": {
                             "Shilo Village": "completed"
                         },
                         "items": [],
-                        "untracked": [
-                            "Level 100 combat"
-                        ],
+                        "untracked": [],
                         "itemsAny": [],
                         "rulesAll": [],
                         "rulesAny": []
@@ -4804,17 +4803,13 @@
                         "quests": {},
                         "items": [
                             {
-                                "id": 309,
-                                "name": "Fly fishing rod"
-                            },
-                            {
                                 "id": 314,
                                 "name": "Feather"
                             }
                         ],
                         "untracked": [],
                         "itemsAny": [],
-                        "rulesAll": [],
+                        "rulesAll": ["hasFlyFishingRod"],
                         "rulesAny": []
                     }
                 }
@@ -5732,14 +5727,14 @@
                 {
                     "name": "Get a slayer task from Chaeldar.",
                     "requirements": {
-                        "skills": {},
+                        "skills": {
+                            "Combat": 70
+                        },
                         "quests": {
                             "Lost City": "completed"
                         },
                         "items": [],
-                        "untracked": [
-                            "Level 70 combat"
-                        ],
+                        "untracked": [],
                         "itemsAny": [],
                         "rulesAll": [],
                         "rulesAny": []
@@ -7209,17 +7204,13 @@
                         "quests": {},
                         "items": [
                             {
-                                "id": 309,
-                                "name": "Fly fishing rod"
-                            },
-                            {
                                 "id": 314,
                                 "name": "Feather"
                             }
                         ],
                         "untracked": [],
                         "itemsAny": [],
-                        "rulesAll": [],
+                        "rulesAll": ["hasFlyFishingRod"],
                         "rulesAny": []
                     }
                 },
@@ -7797,12 +7788,12 @@
                 {
                     "name": "Complete a novice game of Pest Control.",
                     "requirements": {
-                        "skills": {},
+                        "skills": {
+                            "Combat": 40
+                        },
                         "quests": {},
                         "items": [],
-                        "untracked": [
-                            "Level 40 combat"
-                        ],
+                        "untracked": [],
                         "itemsAny": [],
                         "rulesAll": [],
                         "rulesAny": []
@@ -7865,12 +7856,12 @@
                 {
                     "name": "Teleport to Pest Control using the Minigame teleports.",
                     "requirements": {
-                        "skills": {},
+                        "skills": {
+                            "Combat": 40
+                        },
                         "quests": {},
                         "items": [],
-                        "untracked": [
-                            "Level 40 combat"
-                        ],
+                        "untracked": [],
                         "itemsAny": [],
                         "rulesAll": [],
                         "rulesAny": []
@@ -8062,12 +8053,12 @@
                 {
                     "name": "Complete an intermediate game of Pest Control.",
                     "requirements": {
-                        "skills": {},
+                        "skills": {
+                            "Combat": 70
+                        },
                         "quests": {},
                         "items": [],
-                        "untracked": [
-                            "Level 70 combat"
-                        ],
+                        "untracked": [],
                         "itemsAny": [],
                         "rulesAll": [],
                         "rulesAny": []
@@ -8255,12 +8246,12 @@
                 {
                     "name": "Complete a Veteran game of Pest Control.",
                     "requirements": {
-                        "skills": {},
+                        "skills": {
+                            "Combat": 100
+                        },
                         "quests": {},
                         "items": [],
-                        "untracked": [
-                            "Level 100 combat"
-                        ],
+                        "untracked": [],
                         "itemsAny": [],
                         "rulesAll": [],
                         "rulesAny": []

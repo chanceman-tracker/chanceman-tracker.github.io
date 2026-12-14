@@ -4804,17 +4804,13 @@
                         "quests": {},
                         "items": [
                             {
-                                "id": 309,
-                                "name": "Fly fishing rod"
-                            },
-                            {
                                 "id": 314,
                                 "name": "Feather"
                             }
                         ],
                         "untracked": [],
                         "itemsAny": [],
-                        "rulesAll": [],
+                        "rulesAll": ["hasFlyFishingRod"],
                         "rulesAny": []
                     }
                 }
@@ -7209,17 +7205,13 @@
                         "quests": {},
                         "items": [
                             {
-                                "id": 309,
-                                "name": "Fly fishing rod"
-                            },
-                            {
                                 "id": 314,
                                 "name": "Feather"
                             }
                         ],
                         "untracked": [],
                         "itemsAny": [],
-                        "rulesAll": [],
+                        "rulesAll": ["hasFlyFishingRod"],
                         "rulesAny": []
                     }
                 },

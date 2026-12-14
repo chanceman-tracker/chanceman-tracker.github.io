@@ -97,7 +97,6 @@ function findRequirementFn(questName) {
     return { fn: null, expectedNames: candidates.map(buildExpectedRequirementName) };
 }
 
-
 function getMissingItems(ctx, itemsById) {
     const missing = {
         skills: [],
@@ -128,14 +127,9 @@ function getMissingItems(ctx, itemsById) {
         missing.itemGroups = ctx.missing.itemGroups
             .map(group => {
                 if (Array.isArray(group)) {
-                    // Track all original IDs, including obtained ones.
                     group.forEach(id => itemGroupIds.add(id));
 
-                    const remaining = group.filter(id => !obtainedIds.has(id));
-
-                    if (!remaining.length) return null;
-
-                    return remaining.map(id =>
+                    return group.map(id =>
                         typeof id === "string"
                             ? id
                             : (itemsById.get(id) ?? `Item ${id}`)
@@ -143,18 +137,19 @@ function getMissingItems(ctx, itemsById) {
                 }
 
                 if (group?.options) {
-                    // Track all IDs before filtering obtained items.
                     group.options.forEach(option => {
                         option.forEach(id => itemGroupIds.add(id));
                     });
 
-                    const remainingOptions = group.options
-                        .map(option => option.filter(id => !obtainedIds.has(id)))
-                        .filter(option => option.length > 0);
+                    // Only filter obtained items for explicitly marked groups.
+                    const remainingOptions = group.filterObtained
+                        ? group.options
+                            .map(option => option.filter(id => !obtainedIds.has(id)))
+                            .filter(option => option.length > 0)
+                        : group.options;
 
                     if (!remainingOptions.length) return null;
 
-                    // Deduplicate alternatives after filtering.
                     const uniqueOptions = [
                         ...new Map(
                             remainingOptions.map(option => [
@@ -182,10 +177,7 @@ function getMissingItems(ctx, itemsById) {
 
     if (ctx?.missing?.items?.size) {
         for (const id of ctx.missing.items) {
-            // Skip ingredients already represented by an option group.
             if (itemGroupIds.has(id)) continue;
-
-            // Skip ingredients represented by the pyre-log alternatives.
             if (suppressedItemIds.has(String(id))) continue;
 
             missing.items.push(
@@ -203,6 +195,7 @@ function getMissingItems(ctx, itemsById) {
 
     return missing;
 }
+
 
 function renderQuestMissing(missing) {
     const prereqQuests = Array.isArray(missing?.prereqQuests) ? missing.prereqQuests : [];
