@@ -67731,9 +67731,16 @@
     "sources": {
       "other": {
         "Crafting hunter armour": {
-          "notes": "Requires Graahk fur.",
+          "notes": "Requires Graahk fur or Tatty graahk fur.",
           "rule": {
-            "has": 10099
+            "any": [
+              {
+                "has": 10099
+              },
+              {
+                "has": 10097
+              }
+            ]
           }
         }
       }
@@ -67747,9 +67754,16 @@
     "sources": {
       "other": {
         "Crafting hunter armour": {
-          "notes": "Requires Graahk fur.",
+          "notes": "Requires Graahk fur or Tatty graahk fur.",
           "rule": {
-            "has": 10099
+            "any": [
+              {
+                "has": 10099
+              },
+              {
+                "has": 10097
+              }
+            ]
           }
         }
       }
