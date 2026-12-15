@@ -1137,18 +1137,11 @@
                     "name": "Visit the Genie.",
                     "requirements": {
                         "skills": {},
-                        "quests": {
-                            "Spirits of the Elid": "completed"
-                        },
-                        "items": [
-                            {
-                                "id": 954,
-                                "name": "Rope"
-                            }
-                        ],
+                        "quests": {},
+                        "items": [],
                         "untracked": [],
                         "itemsAny": [],
-                        "rulesAll": [],
+                        "rulesAll": ["canCompleteSpiritsOfTheElidExceptKnife"],
                         "rulesAny": []
                     }
                 },

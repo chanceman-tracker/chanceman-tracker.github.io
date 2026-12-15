@@ -10665,13 +10665,11 @@
                 "type": "Cryptic clues",
                 "requirements": {
                     "skills": {},
-                    "quests": {
-                        "Spirits of the Elid": "completed"
-                    },
+                    "quests": {},
                     "items": [],
                     "untracked": [],
                     "itemsAny": [],
-                    "rulesAll": [],
+                    "rulesAll": ["canCompleteSpiritsOfTheElidExceptKnife"],
                     "rulesAny": []
                 }
             },

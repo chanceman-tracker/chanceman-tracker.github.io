@@ -1727,6 +1727,9 @@ export const REQUIREMENT_CHECKS = {
     canCompleteTearsOfGuthix(ctx) {
         return canCompleteTearsOfGuthix(ctx);
     },
+    canCompleteSpiritsOfTheElidExceptKnife(ctx) {
+        return canCompleteSpiritsOfTheElidExceptKnife(ctx);
+    },
     canCompleteSpiritsOfTheElid(ctx) {
         return canCompleteSpiritsOfTheElid(ctx);
     },
@@ -5796,7 +5799,7 @@ function canCompleteSongOfTheElves(ctx) {
     ]);
 }
 
-function canCompleteSpiritsOfTheElid(ctx) {
+function canCompleteSpiritsOfTheElidExceptKnife(ctx) {
     return allTrue([
         hasSkillLevel(ctx, "Magic", 33),
         hasSkillLevel(ctx, "Ranged", 37),
@@ -5805,10 +5808,16 @@ function canCompleteSpiritsOfTheElid(ctx) {
         hasTelegrabRunes(ctx), //
         has(ctx, 1733), // Needle
         has(ctx, 1734), // Thread
-        hasKnifeOrNarwhalKnife(ctx), // Knife
         has(ctx, 954), // Rope
         canShortrange(ctx),
         hasUsablePickaxe(ctx), //
+    ]);
+}
+
+function canCompleteSpiritsOfTheElid(ctx) {
+    return allTrue([
+        canCompleteSpiritsOfTheElidExceptKnife(ctx),
+        hasKnifeOrNarwhalKnife(ctx), // Knife
     ]);
 }
 

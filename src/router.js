@@ -55,6 +55,9 @@ const routeDefinitions = {
     "/reupload": {
         load: async () => import("./pages/reupload.js")
     },
+    "/devupload": {
+        load: async () => import("./pages/devupload.js")
+    },
     "/bug": {
         load: async () => import("./pages/reportABug.js")
     },
