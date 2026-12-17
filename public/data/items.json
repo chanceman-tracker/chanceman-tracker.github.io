@@ -58472,11 +58472,6 @@
       "Potion"
     ],
     "sources": {
-      "drops": {
-        "Goblin Drop table 2": {
-          "droprate": "Common"
-        }
-      },
       "other": {
         "Decanting a potion": {
           "notes": "Decanting an Energy potion(2), (3) or (4).",

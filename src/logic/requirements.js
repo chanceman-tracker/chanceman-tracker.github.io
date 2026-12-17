@@ -5806,7 +5806,6 @@ function canCompleteSpiritsOfTheElidExceptKnife(ctx) {
         hasSkillLevel(ctx, "Mining", 37),
         hasSkillLevel(ctx, "Thieving", 37),
         hasTelegrabRunes(ctx), //
-        has(ctx, 1733), // Needle
         has(ctx, 1734), // Thread
         has(ctx, 954), // Rope
         canShortrange(ctx),
