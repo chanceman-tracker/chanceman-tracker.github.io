@@ -1760,6 +1760,9 @@ export const REQUIREMENT_CHECKS = {
     canStartANewLeaf(ctx) {
         return canStartANewLeaf(ctx);
     },
+    canProgressANewLeaf(ctx) {
+        return canProgressANewLeaf(ctx);
+    },
     canCompleteThroneOfMiscellania(ctx) {
         return canCompleteThroneOfMiscellania(ctx);
     },
@@ -3372,25 +3375,6 @@ function canCompleteANightAtTheTheatre(ctx) {
     ]);
 }
 
-function canCompleteANewLeaf(ctx) {
-    return allTrue([
-        requiresQuest(ctx, "canCompletePriestInPeril", canCompletePriestInPeril),
-        requiresQuest(ctx, "canCompleteDruidicRitual", canCompleteDruidicRitual),
-        hasNonBoostableSkillLevel(ctx, "Cooking", 35),
-        hasNonBoostableSkillLevel(ctx, "Farming", 45),
-        hasNonBoostableSkillLevel(ctx, "Herblore", 32),
-        has(ctx, 1965), // Cabbage
-        has(ctx, 6032), // compost
-        has(ctx, 227), // vial of water
-        has(ctx, 952), // Spade
-        has(ctx, 5324), // Cabbage seed
-        has(ctx, 5097), // rosemary seed
-        has(ctx, 5318), // potato seed
-        has(ctx, 1923), // bowl
-        has(ctx, 5341), // rake
-    ])
-}
-
 function canStartANewLeaf(ctx) {
     return allTrue([
         requiresQuest(ctx, "canCompletePriestInPeril", canCompletePriestInPeril),
@@ -3398,11 +3382,28 @@ function canStartANewLeaf(ctx) {
         hasNonBoostableSkillLevel(ctx, "Cooking", 35),
         hasNonBoostableSkillLevel(ctx, "Farming", 45),
         hasNonBoostableSkillLevel(ctx, "Herblore", 32),
+    ])
+}
+
+
+function canProgressANewLeaf(ctx) {
+    return allTrue([
+        canStartANewLeaf(ctx),
         has(ctx, 952), // Spade
         has(ctx, 5324), // Cabbage seed
         has(ctx, 5097), // rosemary seed
         has(ctx, 5318), // potato seed
         has(ctx, 5341), // rake
+    ])
+}
+
+function canCompleteANewLeaf(ctx) {
+    return allTrue([
+        canProgressANewLeaf(ctx),
+        has(ctx, 1965), // Cabbage
+        has(ctx, 6032), // compost
+        has(ctx, 227), // vial of water
+        has(ctx, 1923), // bowl
     ])
 }
 

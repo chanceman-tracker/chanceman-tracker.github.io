@@ -30302,7 +30302,7 @@
         },
         "Questing": {
           "notes": "Obtained during A New Leaf by taking a bowl from a crate.",
-          "rule": "canStartANewLeaf"
+          "rule": "canProgressANewLeaf"
         }
       }
     }
