@@ -117,6 +117,7 @@ export const NPC_DATA = {
         "rule": ["never"],
         "skill": ["ranged"],
         "level": [99],
+        "boostable": false,
         "tags": ["easy"],
         "f2p": false
     },
@@ -5804,6 +5805,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["fletching"],
         "level": [99],
+        "boostable": false,
         "tags": [],
         "f2p": false
     },
@@ -7891,6 +7893,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["herblore"],
         "level": [99],
+        "boostable": false,
         "tags": [],
         "f2p": false
     },
@@ -12044,6 +12047,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["ranged"],
         "level": [99],
+        "boostable": false,
         "tags": [],
         "f2p": false
     },
@@ -12052,6 +12056,7 @@ export const NPC_DATA = {
         "rule": ["canCompleteDragonSlayerII"],
         "skill": ["ranged"],
         "level": [99],
+        "boostable": false,
         "tags": [],
         "f2p": false
     },
