@@ -57,6 +57,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [60],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -623,6 +624,7 @@ export const NPC_DATA = {
         "rule": ["canCompleteShadowsOfCustodia"],
         "skill": ["Slayer"],
         "level": [54],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -1536,6 +1538,7 @@ export const NPC_DATA = {
         "rule": ["canCompleteTheFremennikExiles"],
         "skill": ["Slayer"],
         "level": [60],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -2991,6 +2994,7 @@ export const NPC_DATA = {
         "rule": ["canCompleteCabinFever"],
         "skill": ["Slayer"],
         "level": [58],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -3211,6 +3215,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["Slayer"],
         "level": [80],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -3219,6 +3224,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["Slayer"],
         "level": [10],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -3227,6 +3233,7 @@ export const NPC_DATA = {
         "rule": ["canCompleteTheHeartOfDarkness"],
         "skill": ["Slayer"],
         "level": [10],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -3629,6 +3636,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [65],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -3646,6 +3654,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [65],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -3747,6 +3756,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [25],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -3808,6 +3818,7 @@ export const NPC_DATA = {
         "rule": ["canEnterKaruulmSlayerDungeon"],
         "skill": ["Slayer"],
         "level": [95],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -4157,6 +4168,7 @@ export const NPC_DATA = {
         "rule": ["canCompletePriestInPeril"],
         "skill": ["Slayer"],
         "level": [5],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -4776,6 +4788,7 @@ export const NPC_DATA = {
         "rule": ["canCompleteTroubledTortugans"],
         "skill": ["Slayer"],
         "level": [51],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -4784,6 +4797,7 @@ export const NPC_DATA = {
         "rule": ["canCompleteTroubledTortugans"],
         "skill": ["Slayer"],
         "level": [51],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -4968,6 +4982,7 @@ export const NPC_DATA = {
         "rule": ["canCompletePriestInPeril"],
         "skill": ["Slayer"],
         "level": [92],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -5383,6 +5398,7 @@ export const NPC_DATA = {
         "rule": ["canAccessYnsdailIsland"],
         "skill": ["Slayer", "sailing"],
         "level": [78, 73],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -5391,6 +5407,7 @@ export const NPC_DATA = {
         "rule": ["canAccessYnsdailIsland"],
         "skill": ["Slayer", "sailing"],
         "level": [78, 73],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -6264,6 +6281,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["Slayer"],
         "level": [30],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -6853,6 +6871,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [20],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -7332,6 +7351,7 @@ export const NPC_DATA = {
         "rule": ["canCompletePriestInPeril"],
         "skill": ["Slayer"],
         "level": [85],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -7340,6 +7360,7 @@ export const NPC_DATA = {
         "rule": ["canCompletePriestInPeril"],
         "skill": ["Slayer"],
         "level": [85],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -7641,6 +7662,7 @@ export const NPC_DATA = {
         "rule": ["canEnterKaruulmSlayerDungeon"],
         "skill": ["Slayer"],
         "level": [84],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -8573,6 +8595,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["Slayer"],
         "level": [30],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -8607,6 +8630,7 @@ export const NPC_DATA = {
         "rule": ["canCompletePriestInPeril"],
         "skill": ["Slayer"],
         "level": [50],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -8615,6 +8639,7 @@ export const NPC_DATA = {
         "rule": ["canCompletePriestInPeril"],
         "skill": ["Slayer"],
         "level": [50],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -9272,6 +9297,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["Slayer"],
         "level": [70],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -9889,6 +9915,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [62],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -9902,6 +9929,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [62],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -9968,6 +9996,7 @@ export const NPC_DATA = {
         "rule": ["canCompletePriestInPeril"],
         "skill": ["Slayer"],
         "level": [45],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -10128,6 +10157,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [75],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -10422,6 +10452,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [40],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -10680,6 +10711,7 @@ export const NPC_DATA = {
         "rule": ["canCompleteThePathOfGlouphrie"],
         "skill": ["Slayer"],
         "level": [56],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -10688,6 +10720,7 @@ export const NPC_DATA = {
         "rule": ["canCompleteThePathOfGlouphrie"],
         "skill": ["Slayer"],
         "level": [56],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -10874,6 +10907,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [80],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -10887,6 +10921,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [80],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -10894,6 +10929,7 @@ export const NPC_DATA = {
         "wiki": "https://oldschool.runescape.wiki/w/Nechryarch#Wilderness_Slayer_Cave",
         "skill": ["Slayer"],
         "level": [80],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -10977,6 +11013,7 @@ export const NPC_DATA = {
         "rule": ["canCompleteMourningsEndPartI"],
         "skill": ["Slayer"],
         "level": [90],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -11986,6 +12023,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["Slayer"],
         "level": [30],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -12238,6 +12276,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [60],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -13304,6 +13343,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [15],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -13317,6 +13357,7 @@ export const NPC_DATA = {
         },
         "skill": ["Slayer"],
         "level": [15],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -13554,6 +13595,7 @@ export const NPC_DATA = {
         "rule": ["canEnterKaruulmSlayerDungeon"],
         "skill": ["Slayer"],
         "level": [62],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -14473,6 +14515,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["Slayer"],
         "level": [55],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -16053,6 +16096,7 @@ export const NPC_DATA = {
         "rule": ["canCompleteTheHeartOfDarkness"],
         "skill": ["Slayer"],
         "level": [52],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -16061,6 +16105,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["Slayer"],
         "level": [52],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -16069,6 +16114,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["Slayer"],
         "level": [52],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
@@ -16077,6 +16123,7 @@ export const NPC_DATA = {
         "rule": null,
         "skill": ["Slayer"],
         "level": [52],
+        "boostable": false,
         "tags": ["superior"],
         "f2p": false
     },
