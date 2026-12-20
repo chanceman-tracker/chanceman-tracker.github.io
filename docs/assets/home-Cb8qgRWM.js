@@ -1,12 +1,12 @@
-import{f as e}from"./index-CzbmmpaK.js";function l(){const o=e.obtained&&e.rolled,s=e.player?.name;return`
+import{f as o}from"./index-Cr8Z-rRa.js";function l(){const e=o.obtained&&o.rolled,s=o.player?.name;return`
         <h1>Chanceman Tracker</h1>
         <p>Track your progress, filter for your ruleset, and plan what to chase next.</p>
 
         <div class="card home-card">
             <h2>Get Started</h2>
-            ${o?`<p>Welcome back${s?`, <strong>${s}</strong>`:""}. Your files are loaded.</p>`:"<p>Upload your files to unlock all pages and filters.</p>"}
+            ${e?`<p>Welcome back${s?`, <strong>${s}</strong>`:""}. Your files are loaded.</p>`:"<p>Upload your files to unlock all pages and filters.</p>"}
             <div class="home-actions">
-                ${o?`
+                ${e?`
                         <a data-link class="button-link" href="/items">Go to Items</a>
                         <a data-link class="button-link" href="/reupload">Reupload Files</a>
                     `:`
@@ -39,15 +39,6 @@ import{f as e}from"./index-CzbmmpaK.js";function l(){const o=e.obtained&&e.rolle
                 <li><strong>Ironman / F2P</strong> - adapt sources and rules to your account type.</li>
                 <li><strong>NPC visibility</strong> - include or exclude specific NPC drops globally.</li>
                 <li><strong>Highlight changes</strong> - optionally glow new items or source changes after filters update.</li>
-            </ul>
-        </div>
-
-        <div class="card home-card">
-            <h2>Quick Refresh</h2>
-            <p><strong>Chromium browsers only.</strong> You can connect your files once from the Items page and then refresh them with one click.</p>
-            <ul class="home-list">
-                <li>Click <strong>Connect files</strong> on Items and select both JSON files.</li>
-                <li>Later, click <strong>Refresh files</strong> to reload without reopening the picker.</li>
             </ul>
         </div>
     `}export{l as default};

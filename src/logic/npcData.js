@@ -17488,7 +17488,7 @@ export const NPC_DATA = {
         "f2p": false
     },
     "Nest (nice) Raw chicken": {
-        "wiki": "https://oldschool.runescape.wiki/w/Raw_chicken",
+        "wiki": "https://oldschool.runescape.wiki/w/Nest_(nice)",
         "rule": {
             "all": [
                 "canCompleteChildrenOfTheSun",
@@ -17501,7 +17501,7 @@ export const NPC_DATA = {
         "f2p": true
     },
     "Nest (nice) Gnome spice": {
-        "wiki": "https://oldschool.runescape.wiki/w/Gnome_spice",
+        "wiki": "https://oldschool.runescape.wiki/w/Nest_(nice)",
         "rule": {
             "all": [
                 "canCompleteChildrenOfTheSun",
@@ -17514,7 +17514,7 @@ export const NPC_DATA = {
         "f2p": false
     },
     "Nest (nice) Rope": {
-        "wiki": "https://oldschool.runescape.wiki/w/Rope",
+        "wiki": "https://oldschool.runescape.wiki/w/Nest_(nice)",
         "rule": {
             "all": [
                 "canCompleteChildrenOfTheSun",
@@ -17527,7 +17527,7 @@ export const NPC_DATA = {
         "f2p": true
     },
     "Nest (nice) Dragon claws": {
-        "wiki": "https://oldschool.runescape.wiki/w/Dragon_claws",
+        "wiki": "https://oldschool.runescape.wiki/w/Nest_(nice)",
         "rule": {
             "all": [
                 "canCompleteChildrenOfTheSun",
@@ -17540,7 +17540,7 @@ export const NPC_DATA = {
         "f2p": false
     },
     "Nest (nice) Rune platelegs": {
-        "wiki": "https://oldschool.runescape.wiki/w/Rune_platelegs",
+        "wiki": "https://oldschool.runescape.wiki/w/Nest_(nice)",
         "rule": {
             "all": [
                 "canCompleteChildrenOfTheSun",
@@ -17553,7 +17553,7 @@ export const NPC_DATA = {
         "f2p": true
     },
     "Nest (nice) Adamant scimitar": {
-        "wiki": "https://oldschool.runescape.wiki/w/Adamant_scimitar",
+        "wiki": "https://oldschool.runescape.wiki/w/Nest_(nice)",
         "rule": {
             "all": [
                 "canCompleteChildrenOfTheSun",
@@ -17566,7 +17566,7 @@ export const NPC_DATA = {
         "f2p": true
     },
     "Nest (nice) Mithril limbs": {
-        "wiki": "https://oldschool.runescape.wiki/w/Mithril_limbs",
+        "wiki": "https://oldschool.runescape.wiki/w/Nest_(nice)",
         "rule": {
             "all": [
                 "canCompleteChildrenOfTheSun",
@@ -17579,7 +17579,7 @@ export const NPC_DATA = {
         "f2p": false
     },
     "Nest (nice) Steel dagger": {
-        "wiki": "https://oldschool.runescape.wiki/w/Steel_dagger",
+        "wiki": "https://oldschool.runescape.wiki/w/Nest_(nice)",
         "rule": {
             "all": [
                 "canCompleteChildrenOfTheSun",
@@ -17592,7 +17592,7 @@ export const NPC_DATA = {
         "f2p": true
     },
     "Nest (nice) Kwuarm potion (unf)": {
-        "wiki": "https://oldschool.runescape.wiki/w/Kwuarm_potion_(unf)",
+        "wiki": "https://oldschool.runescape.wiki/w/Nest_(nice)",
         "rule": {
             "all": [
                 "canCompleteChildrenOfTheSun",

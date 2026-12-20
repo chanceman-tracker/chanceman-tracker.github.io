@@ -258,8 +258,6 @@ export async function initItemsPage() {
         importButton: document.getElementById("import-item-filters"),
         importInput: document.getElementById("import-item-filters-input"),
         itemsSectionSummary: document.getElementById("itemsSectionSummary"),
-        connectFilesBtn: document.getElementById("connectFilesBtn"),
-        refreshFilesBtn: document.getElementById("refreshFilesBtn"),
         npcFilterToggle: document.getElementById("npcFilterToggle"),
         npcFilterSearch: document.getElementById("npcFilterSearch"),
         npcFilterAll: document.getElementById("npcFilterAll"),
@@ -310,7 +308,6 @@ export async function initItemsPage() {
         || !elements.importButton || !elements.importInput
         || !elements.f2pSourcelessRow
         || !elements.itemsSectionSummary
-        || !elements.connectFilesBtn || !elements.refreshFilesBtn
         || checkboxConfigs.some((config) => !checkboxElements[config.key]);
     if (missingElement) {
         if (window.location.pathname === "/items") {
@@ -330,7 +327,6 @@ export async function initItemsPage() {
     const f = fileStore.filters;
     applyFiltersToUI(f);
     initNpcFilterUI(renderItems);
-    bindFileRefreshUI();
 
     async function readHandleJson(handle) {
         if (!handle) return null;
@@ -365,74 +361,6 @@ export async function initItemsPage() {
         return { rolledHandle, obtainedHandle };
     }
 
-    async function connectFileHandles() {
-        if (!window.showOpenFilePicker) {
-            alert("Your browser does not support connecting files. Please use the Upload or Reupload page.");
-            return;
-        }
-        const handles = await window.showOpenFilePicker({
-            multiple: true,
-            types: [
-                {
-                    description: "Chanceman JSON",
-                    accept: { "application/json": [".json"] }
-                }
-            ]
-        });
-        const { rolledHandle, obtainedHandle } = pickHandlesFromSelection(handles);
-        if (!rolledHandle || !obtainedHandle) {
-            alert("Please select both chanceman_rolled.json and chanceman_obtained.json.");
-            return;
-        }
-        await storeHandles(rolledHandle, obtainedHandle);
-        await refreshFilesFromHandles({ rolledHandle, obtainedHandle });
-    }
-
-    async function refreshFilesFromHandles(loadedHandles) {
-        const { rolledHandle, obtainedHandle } = loadedHandles || await loadStoredHandles();
-        if (!rolledHandle || !obtainedHandle) {
-            alert("No connected files found. Click \"Connect files\" first.");
-            return;
-        }
-        const rolled = await readHandleJson(rolledHandle);
-        const obtained = await readHandleJson(obtainedHandle);
-        await fileStore.setRolled(rolled);
-        await fileStore.setObtained(obtained);
-        invalidateLogicCaches(fileStore);
-        renderItems();
-    }
-
-
-    function bindFileRefreshUI() {
-        if (!window.showOpenFilePicker) {
-            elements.connectFilesBtn.hidden = true;
-            elements.refreshFilesBtn.hidden = true;
-            return;
-        }
-        elements.connectFilesBtn.addEventListener("click", async () => {
-            try {
-                setInputsDisabled(true);
-                await connectFileHandles();
-            } catch (err) {
-                console.error(err);
-                alert(err.message || "Failed to connect files.");
-            } finally {
-                setInputsDisabled(false);
-            }
-        });
-
-        elements.refreshFilesBtn.addEventListener("click", async () => {
-            try {
-                setInputsDisabled(true);
-                await refreshFilesFromHandles();
-            } catch (err) {
-                console.error(err);
-                alert(err.message || "Failed to refresh files.");
-            } finally {
-                setInputsDisabled(false);
-            }
-        });
-    }
 
     function updateF2pDependentFilters(filters) {
         if (!elements.f2pSourcelessRow) return;
@@ -454,8 +382,6 @@ export async function initItemsPage() {
 
     function setInputsDisabled(disabled) {
         elements.searchInput.disabled = disabled;
-        elements.connectFilesBtn.disabled = disabled;
-        elements.refreshFilesBtn.disabled = disabled;
         elements.npcFilterToggle.disabled = disabled;
         elements.npcFilterSearch.disabled = disabled;
         elements.npcFilterAll.disabled = disabled;

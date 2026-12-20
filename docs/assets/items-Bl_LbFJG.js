@@ -1,4 +1,4 @@
-import{f as e}from"./index-CzbmmpaK.js";async function i(){return await e.ensureItemsLoaded(),`
+import{f as e}from"./index-Cr8Z-rRa.js";async function t(){return await e.ensureItemsLoaded(),`
         <div class="items-header">
             <h1>Items</h1>
             <button id="filter-overrides-toggle" title="Toggle filters and overrides">
@@ -31,8 +31,6 @@ import{f as e}from"./index-CzbmmpaK.js";async function i(){return await e.ensure
                     <input type="checkbox" id="showSectionCounts">
                     Show section counts
                 </label>
-                <button type="button" id="connectFilesBtn">Connect files</button>
-                <button type="button" id="refreshFilesBtn">Refresh files</button>
                 <div class="npc-filter" id="npcFilter">
                     <button type="button" id="npcFilterToggle">Hide specific NPCs</button>
                     <div class="npc-filter-panel" id="npcFilterPanel">
@@ -171,4 +169,4 @@ import{f as e}from"./index-CzbmmpaK.js";async function i(){return await e.ensure
             <span>Loading items...</span>
         </div>
         <div class="item-grid" id="itemGrid"></div>
-    `}export{i as default};
+    `}export{t as default};

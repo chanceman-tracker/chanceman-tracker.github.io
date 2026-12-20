@@ -36,8 +36,6 @@ export default async function ItemsPage() {
                     <input type="checkbox" id="showSectionCounts">
                     Show section counts
                 </label>
-                <button type="button" id="connectFilesBtn">Connect files</button>
-                <button type="button" id="refreshFilesBtn">Refresh files</button>
                 <div class="npc-filter" id="npcFilter">
                     <button type="button" id="npcFilterToggle">Hide specific NPCs</button>
                     <div class="npc-filter-panel" id="npcFilterPanel">
