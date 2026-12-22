@@ -1488,7 +1488,7 @@ export const NPC_DATA = {
         "rule": ["canDoYama"],
         "skill": [],
         "level": [],
-        "tags": [],
+        "tags": ["boss"],
         "f2p": false
     },
     "Barronite rocks": {
@@ -4899,7 +4899,7 @@ export const NPC_DATA = {
         "rule": ["canDoYama"],
         "skill": [],
         "level": [],
-        "tags": [],
+        "tags": ["boss"],
         "f2p": false
     },
     "Double agent": {
