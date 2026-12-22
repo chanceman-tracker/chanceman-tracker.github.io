@@ -158,30 +158,67 @@ export async function isItemObtainable(item, ctx) {
 
 /*
     Determines which item section an obtainable item belongs to.
-
-    Lower rank = appears earlier on the Items page.
-
-    1 = Buyable shop items
-    2 = Pickupable spawns
-    3 = Easy rolls
-    4 = Other sources
-    5 = Skill requirements met
-    6 = Other drops
-    7 = Sources for which you do not have the level yet
-    8 = Clue rewards
-    9 = Unobtainable
-
-    IMPORTANT:
-    Rank 8 is reserved for clue rewards at the display level.
-    Unobtainable items now use rank 9 directly, so there is no longer
-    a rank-8-to-rank-9 conversion elsewhere in the application.
 */
+
+/* move skilling npcs to skill reqs met*/
+const SKILLING_DROP_SKILLS = new Set([
+    "runecraft",
+    "construction",
+    "herblore",
+    "magic",
+    "agility",
+    "thieving",
+    "crafting",
+    "fletching",
+    "hunter",
+    "mining",
+    "smithing",
+    "fishing",
+    "cooking",
+    "firemaking",
+    "woodcutting",
+    "farming",
+    "sailing"
+]);
+
+/* remove gwd from that*/
+const EXCLUDED_SKILLING_DROPS = new Set([
+    "Commander Zilyana",
+    "General Graardor",
+    "K'ril Tsutsaroth",
+    "Balfrug Kreeyath",
+    "Bree",
+    "Growler",
+    "Sergeant Grimspike",
+    "Sergeant Steelwill",
+    "Sergeant Strongstack",
+    "Starlight",
+    "Tstanon Karlak",
+    "Zakl'n Gritch",
+    "Kree'arra",
+    "Flight Kilisa",
+    "Flockleader Geerin",
+    "Wingman Skree"
+]);
+
+function isSkillingDrop(npcName) {
+    if (EXCLUDED_SKILLING_DROPS.has(npcName)) {
+        return false;
+    }
+
+    const skills = NPC_DATA[npcName]?.skill || [];
+
+    return skills.some(skill =>
+        SKILLING_DROP_SKILLS.has(skill.toLowerCase())
+    );
+}
+
+/* actual rank calcs*/
 export async function getObtainabilityRank(item, ctx) {
     const src = item.sources || {};
     const name = item.name.toLowerCase();
     const id = item.id;
 
-    // Slayertask-only tagged items are unavailable to players who are Slayer locked.
     if (
         ctx.filters?.isSlayerLocked &&
         item.tags?.includes("Slayertask-only")
@@ -192,129 +229,127 @@ export async function getObtainabilityRank(item, ctx) {
     const rolled = fileStore.rolled?.includes(id);
     const isIronman = isIronmanAccount(ctx.player);
 
-    // ================================================================
-    // Rank 1: Buyable shop items
-    // ================================================================
-    if (rolled && src.shops) {
-        for (const rule of Object.values(src.shops)) {
-            if (await isRuleObtainable(rule, ctx)) {
+    // Rank 1: Easy rolls
+    if (src.drops) {
+        for (const npcName of Object.keys(src.drops)) {
+            if (!(await isNpcObtainable(npcName, ctx))) continue;
+
+            const tags = NPC_DATA[npcName]?.tags || [];
+
+            if (
+                tags.includes("easy") ||
+                (tags.includes("jon") && !isIronman)
+            ) {
                 return { rank: 1, name };
             }
         }
     }
 
-    // ================================================================
-    // Rank 2: Pickupable spawns
-    // ================================================================
+    // Rank 2: Spawns
     if (src.spawns) {
-        // Normal spawn
         if (rolled) {
             for (const rule of Object.values(src.spawns)) {
                 if (await isRuleObtainable(rule, ctx)) {
-                    return { rank: 2, name };
+                    return { rank: 3, name };
                 }
             }
         }
 
-        /*
-            Telegrab can make a spawn obtainable even when the normal
-            spawn method is not available.
-
-            The spawn's own rule is still respected.
-        */
         if (
-            ctx?.filters?.allowTelegrab &&
+            ctx.filters?.allowTelegrab &&
             await hasTelegrabRunes(ctx)
         ) {
             for (const rule of Object.values(src.spawns)) {
-                if (!rule || rule === "No requirements") {
-                    return { rank: 2, name };
-                }
-
-                if (await evaluateRule(rule, ctx)) {
+                if (
+                    !rule ||
+                    rule === "No requirements" ||
+                    await evaluateRule(rule, ctx)
+                ) {
                     return { rank: 2, name };
                 }
             }
         }
     }
-
-    // ================================================================
-    // Rank 3: Easy rolls
-    // ================================================================
-    if (src.drops) {
-        for (const npcName of Object.keys(src.drops)) {
-            if (!(await isNpcObtainable(npcName, ctx))) {
-                continue;
-            }
-
-            const npc = NPC_DATA[npcName];
-
-            if (
-                npc?.tags?.includes("easy") ||
-                (npc?.tags?.includes("jon") && !isIronman)
-            ) {
+    
+    // Rank 3: Buyable items
+    if (rolled && src.shops) {
+        for (const rule of Object.values(src.shops)) {
+            if (await isRuleObtainable(rule, ctx)) {
                 return { rank: 3, name };
             }
         }
     }
 
-    // ================================================================
-    // Ranks 4/5: Other sources | Skill reqs
-    //
-    // Rank 4 = obtainable other source without a skill requirement
-    // Rank 5 = obtainable other source with a skill requirement
-    // ================================================================
+    // Rank 4: Other sources without skill requirements
+    // Rank 5: Other sources with skill requirements
     if (src.other) {
-        let hasObtainableOtherWithSkill = false;
-        let hasObtainableOtherWithoutSkill = false;
+        let hasSkillSource = false;
 
         for (const obj of Object.values(src.other)) {
             if (isSourceHiddenByFilters(obj, ctx)) continue;
 
             if (await isOtherSourceObtainable(obj, ctx)) {
-                if (sourceHasSkillRequirement(obj)) {
-                    hasObtainableOtherWithSkill = true;
-                } else {
-                    hasObtainableOtherWithoutSkill = true;
+                if (!sourceHasSkillRequirement(obj)) {
+                    return { rank: 4, name };
                 }
+
+                hasSkillSource = true;
             }
         }
 
-        if (hasObtainableOtherWithoutSkill) {
-            return { rank: 4, name };
-        }
-
-        if (hasObtainableOtherWithSkill) {
+        if (hasSkillSource) {
             return { rank: 5, name };
         }
     }
 
-    // ================================================================
-    // Rank 7: Other sources that are trainable but level-gated
-    //
-    // Ignore numeric skill levels in the normal source rule to determine
-    // whether the source becomes obtainable once the required skill
-    // level is reached.
-    //
-    // IMPORTANT:
-    // The houseRule is still evaluated against the player's actual
-    // current state. Its skill levels must NOT be ignored.
-    // ================================================================
+        // Rank 5: Skilling drops with requirements met
+    // Rank 6: Combat drops with requirements met
+    // Rank 7: Reachable drops with unmet skill requirements
+    if (src.drops) {
+        let hasSkillMetSkillingDrop = false;
+        let hasSkillMetCombatDrop = false;
+        let hasUnmetSkillDrop = false;
+
+        for (const npcName of Object.keys(src.drops)) {
+            if (isNpcBlockedByFilters(npcName, ctx)) continue;
+            if (!(await canReachNpc(npcName, ctx))) continue;
+
+            const npc = NPC_DATA[npcName];
+            const skillsMet = areNpcSkillsMet(npcName, ctx);
+
+            if (isSkillingDrop(npcName)) {
+                if (skillsMet) {
+                    hasSkillMetSkillingDrop = true;
+                } else {
+                    hasUnmetSkillDrop = true;
+                }
+            } else if (skillsMet) {
+                hasSkillMetCombatDrop = true;
+            } else {
+                hasUnmetSkillDrop = true;
+            }
+        }
+
+        if (hasSkillMetSkillingDrop) {
+            return { rank: 5, name };
+        }
+
+        if (hasSkillMetCombatDrop) {
+            return { rank: 6, name };
+        }
+
+        if (hasUnmetSkillDrop) {
+            return { rank: 7, name };
+        }
+    }
+
+    // Rank 7: Other sources that are obtainable once skill levels are met
     if (src.other) {
         const levelIgnoredCtx = {
             ...ctx,
-
             ignoreSkillLevels: true,
             suppressMissing: true,
-
-            /*
-                Give this evaluation context its own cache namespace.
-                This prevents the level-ignored evaluation from sharing
-                cached results with the normal evaluation.
-            */
-            ruleEvalKey:
-                `${ctx.ruleEvalKey || "base"}:ignoreLevels`,
-
+            ruleEvalKey: `${ctx.ruleEvalKey || "base"}:ignoreLevels`,
             missing: {
                 ...ctx.missing,
                 suppressMissing: true,
@@ -325,28 +360,13 @@ export async function getObtainabilityRank(item, ctx) {
             if (isSourceHiddenByFilters(obj, ctx)) continue;
             if (!obj?.rule) continue;
 
-            /*
-                Ignore numeric skill levels ONLY for the normal source
-                rule. Other requirements such as items and quests are
-                still evaluated normally.
-            */
             const ruleMetWithoutLevels = await evaluateRule(
                 obj.rule,
                 levelIgnoredCtx
             );
 
-            if (!ruleMetWithoutLevels) {
-                continue;
-            }
+            if (!ruleMetWithoutLevels) continue;
 
-            /*
-                Do NOT use levelIgnoredCtx here.
-
-                The houseRule must be evaluated using the player's
-                actual skill levels. If other players' houses are
-                enabled, isHouseRuleMet() intentionally bypasses it.
-            */
-            
             let houseRuleSkills = [];
 
             if (obj.houseRule && !ctx.filters?.allowOthersHouses) {
@@ -359,11 +379,8 @@ export async function getObtainabilityRank(item, ctx) {
                 );
 
                 if (!houseRuleMet) {
-                    if (tracker.length === 0) {
-                        continue;
-                    }
+                    if (!tracker.length) continue;
 
-                    // Keep the lowest unmet level for each skill.
                     const lowestBySkill = new Map();
 
                     for (const { skill, level } of tracker) {
@@ -380,64 +397,15 @@ export async function getObtainabilityRank(item, ctx) {
                 }
             }
 
-            return {
-                rank: 7,
-                name,
-                houseRuleSkills
-            };
+            return { rank: 7, name, houseRuleSkills };
         }
     }
 
-    // ================================================================
-    // Ranks 5/6/7: NPC drops
-    //
-    // Rank 5 = NPC skill requirements met
-    // Rank 6 = reachable NPC with no skill requirement
-    // Rank 7 = reachable NPC whose skill requirement is not met
-    // ================================================================
-    if (src.drops) {
-        let hasSkillMetDrop = false;
-        let hasNoSkillDrop = false;
-        let hasUnmetSkillDrop = false;
-
-        for (const npcName of Object.keys(src.drops)) {
-            if (!(await canReachNpc(npcName, ctx))) {
-                continue;
-            }
-
-            if (isNpcBlockedByFilters(npcName, ctx)) {
-                continue;
-            }
-
-            const npc = NPC_DATA[npcName];
-
-            if (!npc?.skill?.length) {
-                hasNoSkillDrop = true;
-                continue;
-            }
-
-            if (areNpcSkillsMet(npcName, ctx)) {
-                hasSkillMetDrop = true;
-            } else {
-                hasUnmetSkillDrop = true;
-            }
-        }
-
-        if (hasSkillMetDrop) {
-            return { rank: 5, name };
-        }
-
-        if (hasNoSkillDrop) {
-            return { rank: 6, name };
-        }
-
-        if (hasUnmetSkillDrop) {
-            return { rank: 7, name };
-        }
+    // Rank 8: Clue rewards
+    if (item.tags?.includes("clue-reward-only")) {
+        return { rank: 8, name };
     }
 
-    // ================================================================
     // Rank 9: Unobtainable
-    // ================================================================
     return { rank: 9, name };
 }

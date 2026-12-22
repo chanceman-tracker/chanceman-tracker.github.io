@@ -477,6 +477,26 @@ footer {
     background-color: var(--table-alternate-row);
 }
 
+.skilling-drop-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.skilling-drop-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.skilling-drop-separator {
+    font-size: 12px;
+    opacity: 0.65;
+}
+
 /* End item.js */
 
 /* For items.js */

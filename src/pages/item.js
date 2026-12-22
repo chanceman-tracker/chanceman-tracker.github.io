@@ -4,6 +4,45 @@ import { parseDropRate } from "../logic/utils.js";
 import { fileStore } from "../storage/fileStore.js";
 import { isTelegrabSpawnObtainable } from "../logic/telegrab.js";
 
+const SKILLING_DROP_SKILLS = new Set([
+    "runecraft",
+    "construction",
+    "herblore",
+    "magic",
+    "agility",
+    "thieving",
+    "crafting",
+    "fletching",
+    "hunter",
+    "mining",
+    "smithing",
+    "fishing",
+    "cooking",
+    "firemaking",
+    "woodcutting",
+    "farming",
+    "sailing"
+]);
+
+const EXCLUDED_SKILLING_DROPS = new Set([
+    "Commander Zilyana",
+    "General Graardor",
+    "K'ril Tsutsaroth",
+    "Balfrug Kreeyath",
+    "Bree",
+    "Growler",
+    "Sergeant Grimspike",
+    "Sergeant Steelwill",
+    "Sergeant Strongstack",
+    "Starlight",
+    "Tstanon Karlak",
+    "Zakl'n Gritch",
+    "Kree'arra",
+    "Flight Kilisa",
+    "Flockleader Geerin",
+    "Wingman Skree"
+]);
+
 export default async function ItemPage() {
     const obtained = fileStore.obtained;
     const rolled = fileStore.rolled;
@@ -145,7 +184,7 @@ async function renderSourceTable(section, entries, item) {
                     <td>
                         <a href="/npcs?npcSearch=${encodeURIComponent(name)}">
                             ${escapeHtml(name)}
-                        </a>${noteHtml}
+                        </a>${renderSkillingIcons(name)}${noteHtml}
                     </td>
                     <td>${data.droprate}</td>
                     <td>${obtainable ? yes() : no()}</td>
@@ -337,6 +376,34 @@ function formatRule(rule) {
     return JSON.stringify(rule);
 }
 
+function renderSkillingIcons(npcName) {
+    if (EXCLUDED_SKILLING_DROPS.has(npcName)) return "";
+
+    const skills = [
+        ...new Set(
+            (NPC_DATA[npcName]?.skill || [])
+                .map(skill => skill.toLowerCase())
+                .filter(skill => SKILLING_DROP_SKILLS.has(skill))
+        )
+    ];
+
+    if (!skills.length) return "";
+
+    return `
+        <span class="skilling-drop-icons">
+            ${skills.map((skill, index) => `
+                ${index > 0 ? '<span class="skilling-drop-separator">/</span>' : ""}
+                <img
+                    src="/images/skills/${encodeURIComponent(skill)}.png"
+                    alt="${escapeHtml(skill)}"
+                    title="${escapeHtml(skill.charAt(0).toUpperCase() + skill.slice(1))}"
+                    class="skilling-drop-icon"
+                >
+            `).join("")}
+        </span>
+    `;
+}
+
 function escapeHtml(value) {
     return String(value)
         .replace(/&/g, "&amp;")
@@ -345,4 +412,5 @@ function escapeHtml(value) {
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
 }
+
 

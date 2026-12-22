@@ -17,9 +17,9 @@ import { isTelegrabSpawnObtainable } from "../logic/telegrab.js";
 
 
 const ITEM_SECTION_TITLES = {
-    1: "Buyable shop items",
+    1: "Easy rolls",
     2: "Pickupable spawns",
-    3: "Easy rolls",
+    3: "Buyable shop items",
     4: "Other sources",
     5: "Skill requirements met",
     6: "Other drops",

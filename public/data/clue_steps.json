@@ -6671,7 +6671,8 @@
                 "requirements": {
                     "skills": {},
                     "quests": {
-                        "Lost City": "completed"
+                        "Lost City": "completed",
+                        "Nature Spirit": "completed"
                     },
                     "items": [],
                     "untracked": [],

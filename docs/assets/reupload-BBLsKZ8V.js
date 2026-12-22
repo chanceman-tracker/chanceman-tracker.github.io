@@ -1,4 +1,4 @@
-import{o as y,f as S}from"./index-QN5oDOah.js";import{s as v,a as w}from"./autoSync-DxvN9qrZ.js";import"./questPoints-B1dBdpc5.js";import"./client-B-Pgegme.js";import"./config-BS53vI6F.js";function C(){const e=sessionStorage.getItem("uploadReturnPath");if(!e)return"/items";const t=e.split("?")[0].split("#")[0];return t==="/upload"||t==="/reupload"?"/items":e}function q(){return`
+import{o as y,f as S}from"./index-C3b9Usbe.js";import{s as v,a as w}from"./autoSync-tlJ46_ow.js";import"./questPoints-B1dBdpc5.js";import"./client-Bp8q4KZy.js";import"./config-BS53vI6F.js";function C(){const e=sessionStorage.getItem("uploadReturnPath");if(!e)return"/items";const t=e.split("?")[0].split("#")[0];return t==="/upload"||t==="/reupload"?"/items":e}function q(){return`
         <h1>Reupload Files</h1>
 
         <p><strong>Replace your chanceman_obtained.json and chanceman_rolled.json files.</strong></p>
