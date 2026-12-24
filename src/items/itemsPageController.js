@@ -797,22 +797,70 @@ export async function initItemsPage() {
 
         const skills = new Map();
 
+        /* move skilling npcs to skill reqs met*/
+        const SKILLING_DROP_SKILLS = new Set([
+            "runecraft",
+            "construction",
+            "herblore",
+            "magic",
+            "agility",
+            "thieving",
+            "crafting",
+            "fletching",
+            "hunter",
+            "mining",
+            "smithing",
+            "fishing",
+            "cooking",
+            "firemaking",
+            "woodcutting",
+            "farming",
+            "sailing"
+        ]);
+
+        /* remove gwd from that*/
+        const EXCLUDED_SKILLING_DROPS = new Set([
+            "Commander Zilyana",
+            "General Graardor",
+            "K'ril Tsutsaroth",
+            "Balfrug Kreeyath",
+            "Bree",
+            "Growler",
+            "Sergeant Grimspike",
+            "Sergeant Steelwill",
+            "Sergeant Strongstack",
+            "Starlight",
+            "Tstanon Karlak",
+            "Zakl'n Gritch",
+            "Kree'arra",
+            "Flight Kilisa",
+            "Flockleader Geerin",
+            "Wingman Skree"
+        ]);
+
         if (item.sources?.drops) {
             for (const npcName of Object.keys(item.sources.drops)) {
                 if (isNpcBlockedByFilters(npcName, ctx)) continue;
+                if (rank === 6 && EXCLUDED_SKILLING_DROPS.has(npcName)) continue;
                 if (!(await canReachNpc(npcName, ctx))) continue;
 
                 const npc = NPC_DATA[npcName];
                 if (!npc?.skill?.length) continue;
+
+                const npcSkills = npc.skill.filter(skill =>
+                    SKILLING_DROP_SKILLS.has(skill.toLowerCase())
+                );
+
+                if (!npcSkills.length) continue;
 
                 const skillsMet = areNpcSkillsMet(npcName, ctx);
                 if (skillsMet) continue;
 
                 const levels = getNpcEffectiveLevels(npcName, ctx);
 
-                for (let i = 0; i < npc.skill.length; i++) {
-                    const skill = npc.skill[i];
-                    const level = levels?.[i];
+                for (const skill of npcSkills) {
+                    const index = npc.skill.indexOf(skill);
+                    const level = levels?.[index];
                     addSkillMin(skills, skill, level);
                 }
             }
@@ -877,17 +925,66 @@ export async function initItemsPage() {
             });
     }
 
+    
     async function getItemSkillLabels(item, ctx, rank) {
         if (rank !== 5 && rank !== 6 && rank !== 7) return [];
 
         const skills = new Map();
-        const includeLevels = rank === 7 || rank === 6 || Boolean(ctx?.filters?.countSkillBoosts);
+        const includeLevels =
+            rank === 7 || rank === 6 || Boolean(ctx?.filters?.countSkillBoosts);
+
         const addSkillForRank = rank === 7 ? addSkillMin : addSkill;
-        const collectSkillsForRank = rank === 7 ? collectSkillsFromRuleMin : collectSkillsFromRule;
+        const collectSkillsForRank =
+            rank === 7 ? collectSkillsFromRuleMin : collectSkillsFromRule;
+
+        const SKILLING_DROP_SKILLS = new Set([
+            "runecraft",
+            "construction",
+            "herblore",
+            "magic",
+            "agility",
+            "thieving",
+            "crafting",
+            "fletching",
+            "hunter",
+            "mining",
+            "smithing",
+            "fishing",
+            "cooking",
+            "firemaking",
+            "woodcutting",
+            "farming",
+            "sailing"
+        ]);
+
+        const EXCLUDED_SKILLING_DROPS = new Set([
+            "Commander Zilyana",
+            "General Graardor",
+            "K'ril Tsutsaroth",
+            "Balfrug Kreeyath",
+            "Bree",
+            "Growler",
+            "Sergeant Grimspike",
+            "Sergeant Steelwill",
+            "Sergeant Strongstack",
+            "Starlight",
+            "Tstanon Karlak",
+            "Zakl'n Gritch",
+            "Kree'arra",
+            "Flight Kilisa",
+            "Flockleader Geerin",
+            "Wingman Skree"
+        ]);
 
         if (item.sources?.drops) {
             for (const npcName of Object.keys(item.sources.drops)) {
                 if (isNpcBlockedByFilters(npcName, ctx)) continue;
+
+                if (
+                    rank === 6 &&
+                    EXCLUDED_SKILLING_DROPS.has(npcName)
+                ) continue;
+
                 if (!(await canReachNpc(npcName, ctx))) continue;
 
                 const npc = NPC_DATA[npcName];
@@ -898,10 +995,22 @@ export async function initItemsPage() {
                 if (rank === 7 && skillsMet) continue;
 
                 const levels = getNpcEffectiveLevels(npcName, ctx);
-                for (let i = 0; i < npc.skill.length; i++) {
-                    const skill = npc.skill[i];
-                    const level = levels?.[i];
-                    addSkillForRank(skills, skill, includeLevels ? level : null);
+
+                const npcSkills = rank === 6
+                    ? npc.skill.filter(skill =>
+                        SKILLING_DROP_SKILLS.has(skill.toLowerCase())
+                    )
+                    : npc.skill;
+
+                for (const skill of npcSkills) {
+                    const index = npc.skill.indexOf(skill);
+                    const level = levels?.[index];
+
+                    addSkillForRank(
+                        skills,
+                        skill,
+                        includeLevels ? level : null
+                    );
                 }
 
                 if ((rank === 5 || rank === 6) && npc?.rule) {
@@ -912,11 +1021,11 @@ export async function initItemsPage() {
 
         if (item.sources?.other) {
             const levelIgnoredCtx = getLevelIgnoredCtx(ctx);
+
             for (const source of Object.values(item.sources.other)) {
                 if (isSourceHiddenByFilters(source, ctx)) continue;
                 if (!source?.rule) continue;
 
-                
                 if (rank === 7) {
                     const obtainableWithIgnoredLevels =
                         await evaluateRule(source.rule, levelIgnoredCtx);
@@ -999,8 +1108,11 @@ export async function initItemsPage() {
 
         return [...skills.entries()]
             .sort(([a], [b]) => a.localeCompare(b))
-            .map(([skill, level]) => formatSkillRequirementLabel(skill, level, rank, ctx, includeLevels));
+            .map(([skill, level]) =>
+                formatSkillRequirementLabel(skill, level, rank, ctx, includeLevels)
+            );
     }
+
 
     async function getDeferredSkillLabels(item, ctx, rank) {
         if (rank !== 6) return [];

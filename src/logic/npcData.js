@@ -4883,7 +4883,7 @@ export const NPC_DATA = {
         "rule": ["canCompleteTheFinalDawn"],
         "skill": [],
         "level": [],
-        "tags": [],
+        "tags": ["boss"],
         "f2p": false
     },
     "Doomion": {
