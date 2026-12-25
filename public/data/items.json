@@ -110001,7 +110001,7 @@
     "sources": {
       "other": {
         "Creating snelms": {
-          "notes": "Requires a Chisel and a Blamish myre shell (round).",
+          "notes": "Requires a Chisel, a Blamish myre shell (round), and level 15 Crafting.",
           "rule": {
             "all": [
               {
@@ -110009,6 +110009,10 @@
               },
               {
                 "has": 3345
+              },
+              {
+                "skill": "Crafting",
+                "level": 15
               }
             ]
           }
@@ -114309,7 +114313,7 @@
       },
       "other": {
         "Creating snelms": {
-          "notes": "Requires a Chisel and a Blamish ochre shell (round).",
+          "notes": "Requires a Chisel, a Blamish ochre shell (round), and level 15 Crafting.",
           "rule": {
             "all": [
               {
@@ -114317,6 +114321,10 @@
               },
               {
                 "has": 3349
+              },
+              {
+                "skill": "Crafting",
+                "level": 15
               }
             ]
           }
@@ -119031,7 +119039,7 @@
     "sources": {
       "other": {
         "Creating snelms": {
-          "notes": "Requires a Chisel and a Blamish red shell (pointed).",
+          "notes": "Requires a Chisel, a Blamish red shell (pointed), and level 15 Crafting.",
           "rule": {
             "all": [
               {
@@ -119039,6 +119047,10 @@
               },
               {
                 "has": 3357
+              },
+              {
+                "skill": "Crafting",
+                "level": 15
               }
             ]
           }
@@ -119054,7 +119066,7 @@
     "sources": {
       "other": {
         "Creating snelms": {
-          "notes": "Requires a Chisel and a Blamish blue shell (pointed).",
+          "notes": "Requires a Chisel, a Blamish blue shell (pointed), and level 15 Crafting.",
           "rule": {
             "all": [
               {
@@ -119062,6 +119074,10 @@
               },
               {
                 "has": 3361
+              },
+              {
+                "skill": "Crafting",
+                "level": 15
               }
             ]
           }
@@ -119077,7 +119093,7 @@
     "sources": {
       "other": {
         "Creating snelms": {
-          "notes": "Requires a Chisel and a pointed blamish myre shell.",
+          "notes": "Requires a Chisel, a pointed blamish myre shell and level 15 Crafting.",
           "rule": {
             "all": [
               {
@@ -119085,6 +119101,10 @@
               },
               {
                 "has": 3355
+              },
+              {
+                "skill": "Crafting",
+                "level": 15
               }
             ]
           }
@@ -119100,7 +119120,7 @@
     "sources": {
       "other": {
         "Creating snelms": {
-          "notes": "Requires a Chisel and a pointed blamish ochre shell.",
+          "notes": "Requires a Chisel, a pointed blamish ochre shell and level 15 crafting.",
           "rule": {
             "all": [
               {
@@ -119108,6 +119128,10 @@
               },
               {
                 "has": 3359
+              },
+              {
+                "skill": "Crafting",
+                "level": 15
               }
             ]
           }
