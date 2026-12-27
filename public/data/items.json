@@ -88371,6 +88371,9 @@
       "shops": {
         "Yes": "No requirements"
       },
+      "spawns": {
+        "Yes": "No requirements"
+      },
       "other": {
         "Smithing an Iron knife": {
           "notes": "Requires an Iron bar and a Hammer and level 22 Smithing.",
@@ -146755,6 +146758,9 @@
     "image": "steamforge_brew.png",
     "sources": {
       "shops": {
+        "Yes": "No requirements"
+      },
+      "spawns": {
         "Yes": "No requirements"
       },
       "other": {
