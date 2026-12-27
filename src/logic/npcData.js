@@ -8143,7 +8143,7 @@ export const NPC_DATA = {
         "rule": ["canPlantTrees"],
         "skill": [],
         "level": [],
-        "tags": [],
+        "tags": ["boss"],
         "f2p": false
     },
     "Highwayman Hood": {
