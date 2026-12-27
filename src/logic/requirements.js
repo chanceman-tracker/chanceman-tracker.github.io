@@ -5163,7 +5163,6 @@ function canCompletePryingTimes(ctx) {
 function canCompleteRagAndBoneManI(ctx) {
     return allTrue([
         has(ctx, 1931), // Pot
-        hasAnyLog(ctx),
     ]);
 }
 
@@ -5173,7 +5172,6 @@ function canCompleteRagAndBoneManII(ctx) {
         hasNonBoostableSkillLevel(ctx, "Defence", 20),
         requiresQuest(ctx, "canCompleteRagAndBoneManI", canCompleteRagAndBoneManI), //
         has(ctx, 1931), // Pot
-        hasAnyLog(ctx), //
         requiresQuest(ctx, "canCompleteSkippyAndTheMogres", canCompleteSkippyAndTheMogres), //
         (canStartZogreFleshEaters(ctx) || (hasTelegrabRunes(ctx) && canShortrange(ctx))), //
         requiresQuest(ctx, "canCompletePriestInPeril", canCompletePriestInPeril), //
