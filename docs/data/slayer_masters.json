@@ -432,7 +432,10 @@
                             {
                                 "Agility": 60
                             }
-                        ]
+                        ],
+                        "quests": {
+                            "Death Plateau": "completed"
+                        }
                     }
                 },
                 {
@@ -1494,7 +1497,10 @@
                             {
                                 "Agility": 60
                             }
-                        ]
+                        ],
+                        "quests": {
+                            "Death Plateau": "completed"
+                        }
                     }
                 },
                 {
@@ -2001,7 +2007,10 @@
                             {
                                 "Agility": 60
                             }
-                        ]
+                        ],
+                        "quests": {
+                            "Death Plateau": "completed"
+                        }
                     },
                     "locations": [
                         {
@@ -3119,7 +3128,10 @@
                             {
                                 "Agility": 60
                             }
-                        ]
+                        ],
+                        "quests": {
+                            "Death Plateau": "completed"
+                        }
                     }
                 },
                 {
@@ -3665,7 +3677,10 @@
                             {
                                 "Agility": 60
                             }
-                        ]
+                        ],
+                        "quests": {
+                            "Death Plateau": "completed"
+                        }
                     }
                 },
                 {
