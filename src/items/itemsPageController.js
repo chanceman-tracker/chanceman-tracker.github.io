@@ -242,6 +242,11 @@ function getItemDisplayRank(item, sort, isClueRewardOnly) {
         return 9;
     }
 
+    // A genuine unmet skill requirement takes priority over clue rewards.
+    if (sort.rank === 7) {
+        return 7;
+    }
+
     if (isClueRewardOnly) {
         return 8;
     }

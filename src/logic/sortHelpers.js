@@ -302,9 +302,9 @@ export async function getObtainabilityRank(item, ctx) {
         }
     }
 
-        // Rank 5: Skilling drops with requirements met
+     // Rank 5: Skilling drops with requirements met
     // Rank 6: Combat drops with requirements met
-    // Rank 7: Reachable drops with unmet skill requirements
+    // Rank 7: Reachable drops or other sources with unmet skill requirements
     if (src.drops) {
         let hasSkillMetSkillingDrop = false;
         let hasSkillMetCombatDrop = false;
@@ -317,16 +317,18 @@ export async function getObtainabilityRank(item, ctx) {
             const npc = NPC_DATA[npcName];
             const skillsMet = areNpcSkillsMet(npcName, ctx);
 
-            if (isSkillingDrop(npcName)) {
-                if (skillsMet) {
-                    hasSkillMetSkillingDrop = true;
-                } else {
-                    hasUnmetSkillDrop = true;
-                }
-            } else if (skillsMet) {
-                hasSkillMetCombatDrop = true;
-            } else {
+            if (!skillsMet) {
                 hasUnmetSkillDrop = true;
+                continue;
+            }
+
+            // Clue drops are deferred until after rank 7 checks.
+            if (npc?.tags?.includes("clue")) continue;
+
+            if (isSkillingDrop(npcName)) {
+                hasSkillMetSkillingDrop = true;
+            } else {
+                hasSkillMetCombatDrop = true;
             }
         }
 

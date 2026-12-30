@@ -1,4 +1,4 @@
-import{s as y,a as S}from"./autoSync-B8JeymZ2.js";import{c as v}from"./trackerSyncBridge-D4aG0LeZ.js";import"./questPoints-B1dBdpc5.js";import"./index-CCVu2eoW.js";import"./client-BFj9V4SH.js";import"./config-BS53vI6F.js";function w(){const n=sessionStorage.getItem("uploadReturnPath");if(!n)return"/items";const o=n.split("?")[0].split("#")[0];return o==="/upload"||o==="/reupload"?"/items":n}function U(){return`
+import{s as y,a as S}from"./autoSync-ILpquk2H.js";import{c as v}from"./trackerSyncBridge-D4aG0LeZ.js";import"./questPoints-B1dBdpc5.js";import"./index-BPZSaQCq.js";import"./client-CyaHPRw2.js";import"./config-BS53vI6F.js";function w(){const n=sessionStorage.getItem("uploadReturnPath");if(!n)return"/items";const o=n.split("?")[0].split("#")[0];return o==="/upload"||o==="/reupload"?"/items":n}function U(){return`
         <h1>Chanceman Tracker Setup</h1>
 
         <p><strong>Upload your chanceman_obtained.json and chanceman_rolled.json files.</strong></p>
