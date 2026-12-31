@@ -797,6 +797,46 @@ export async function initItemsPage() {
         }));
     }
 
+    async function collectMissingSkillsFromRuleMin(rule, skills, includeLevels, ctx) {
+        if (!rule || typeof rule !== "object") return;
+
+        if (rule.skill) {
+            const level = rule.level ?? null;
+            addSkillMin(
+                skills,
+                rule.skill,
+                includeLevels ? level : null
+            );
+            return;
+        }
+
+        if (rule.all) {
+            for (const child of rule.all) {
+                await collectMissingSkillsFromRuleMin(
+                    child, skills, includeLevels, ctx
+                );
+            }
+            return;
+        }
+
+        if (rule.any) {
+            for (const child of rule.any) {
+                if (await evaluateRule(child, ctx)) {
+                    // One satisfied alternative is enough.
+                    return;
+                }
+            }
+
+            // No alternatives satisfied: collect requirements from
+            // the remaining alternatives.
+            for (const child of rule.any) {
+                await collectMissingSkillsFromRuleMin(
+                    child, skills, includeLevels, ctx
+                );
+            }
+        }
+    }
+
     async function getSkillSortKey(item, ctx, rank) {
         if (rank !== 7) return null;
 
@@ -900,7 +940,7 @@ export async function initItemsPage() {
                 }
 
                 if (!obtainableNow) {
-                    collectSkillsFromRuleMin(
+                    await collectMissingSkillsFromRuleMin(
                         source.rule,
                         skills,
                         true,
@@ -1059,7 +1099,7 @@ export async function initItemsPage() {
                             );
                         }
 
-                        collectSkillsFromRuleMin(
+                        await collectMissingSkillsFromRuleMin(
                             source.rule,
                             skills,
                             includeLevels,
