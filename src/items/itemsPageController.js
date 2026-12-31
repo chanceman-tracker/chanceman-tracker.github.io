@@ -852,20 +852,15 @@ export async function initItemsPage() {
                 const npc = NPC_DATA[npcName];
                 if (!npc?.skill?.length) continue;
 
-                const npcSkills = npc.skill.filter(skill =>
-                    SKILLING_DROP_SKILLS.has(skill.toLowerCase())
-                );
-
-                if (!npcSkills.length) continue;
-
                 const skillsMet = areNpcSkillsMet(npcName, ctx);
                 if (skillsMet) continue;
 
                 const levels = getNpcEffectiveLevels(npcName, ctx);
 
-                for (const skill of npcSkills) {
-                    const index = npc.skill.indexOf(skill);
-                    const level = levels?.[index];
+                for (let i = 0; i < npc.skill.length; i++) {
+                    const skill = npc.skill[i];
+                    const level = levels?.[i];
+
                     addSkillMin(skills, skill, level);
                 }
             }
