@@ -590,6 +590,7 @@ function isAvailableOnlyEnabled() {
 
 function renderSubsection(
     section,
+    sectionName,
     itemNameMap,
     obtainedSet,
     rolledSet,
@@ -630,7 +631,7 @@ function renderSubsection(
         return status.state === "available";
     });
 
-    const id = `${slugify(roomName)}-${slugify(section.name)}-${index}`;
+    const id = `${slugify(roomName)}-${slugify(sectionName)}-${index}`;
 
     return `
         <details
@@ -638,7 +639,7 @@ function renderSubsection(
             id="${escapeHtml(id)}"
         >
             <summary class="construction-subsection-header">
-                <span>${escapeHtml(section.name)}</span>
+                <span>${escapeHtml(sectionName)}</span>
             </summary>
             <div class="construction-hotspots">
                 ${visibleItems.map((item) => renderBuild(
@@ -661,6 +662,7 @@ function formatCost(cost) {
 
 function renderRoom(
     room,
+    roomName,
     itemNameMap,
     obtainedSet,
     rolledSet,
@@ -668,14 +670,40 @@ function renderRoom(
     availableOnly,
     roomIndex
 ) {
-    const visibleSections = room.sections.filter((section) => {
-        const items = usefulOnly
-            ? section.items.filter((item) => item.useful)
-            : section.items;
+    const visibleSections = Object.entries(room.sections || {}).filter(
+        ([sectionName, section]) => {
+            const items = usefulOnly
+                ? section.items.filter((item) => item.useful)
+                : section.items;
 
-        if (!items.length) return false;
+            if (!items.length) return false;
 
-        if (availableOnly) {
+            if (availableOnly) {
+                return items.some((item) => {
+                    const status = getBuildStatus(
+                        item,
+                        section,
+                        itemNameMap,
+                        obtainedSet,
+                        rolledSet
+                    );
+
+                    return status.state === "available";
+                });
+            }
+
+            return true;
+        }
+    );
+
+    if (!visibleSections.length) return "";
+
+    const roomHasAvailableBuild = visibleSections.some(
+        ([sectionName, section]) => {
+            const items = usefulOnly
+                ? section.items.filter((item) => item.useful)
+                : section.items;
+
             return items.some((item) => {
                 const status = getBuildStatus(
                     item,
@@ -688,39 +716,18 @@ function renderRoom(
                 return status.state === "available";
             });
         }
-
-        return true;
-    });
-
-    if (!visibleSections.length) return "";
-
-    const roomHasAvailableBuild = visibleSections.some((section) => {
-        const items = usefulOnly
-            ? section.items.filter((item) => item.useful)
-            : section.items;
-
-        return items.some((item) => {
-            const status = getBuildStatus(
-                item,
-                section,
-                itemNameMap,
-                obtainedSet,
-                rolledSet
-            );
-
-            return status.state === "available";
-        });
-    });
+    );
 
     const sections = visibleSections
-        .map((section, index) => renderSubsection(
+        .map(([sectionName, section], index) => renderSubsection(
             section,
+            sectionName,
             itemNameMap,
             obtainedSet,
             rolledSet,
             usefulOnly,
             availableOnly,
-            room.name,
+            roomName,
             index
         ))
         .filter(Boolean)
@@ -735,7 +742,10 @@ function renderRoom(
         >
             <summary class="construction-room-header">
                 <h2>
-                    <img src="/images/Construction_icon.png" alt="Construction level"> ${escapeHtml(room.level)} | ${escapeHtml(room.name)} | <img src="/images/Coins_10000.png" alt="Coins"> ${formatCost(room.cost)}
+                    <img src="/images/Construction_icon.png" alt="Construction level">
+                    ${escapeHtml(room.level)} | ${escapeHtml(roomName)} |
+                    <img src="/images/Coins_10000.png" alt="Coins">
+                    ${formatCost(room.cost)}
                 </h2>
             </summary>
             <div class="construction-room-content">
@@ -1058,9 +1068,10 @@ export default async function ConstructionPage() {
     const usefulOnly = isUsefulOnlyEnabled();
     const availableOnly = isAvailableOnlyEnabled();
 
-    const roomsHtml = CONSTRUCTION_ROOMS
-        .map((room, index) => renderRoom(
+    const roomsHtml = Object.entries(CONSTRUCTION_ROOMS)
+        .map(([roomName, room], index) => renderRoom(
             room,
+            roomName,
             itemNameMap,
             obtainedSet,
             rolledSet,
