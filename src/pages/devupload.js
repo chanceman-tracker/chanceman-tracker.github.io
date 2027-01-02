@@ -1,7 +1,7 @@
 
 import { saveImportedTrackerState } from "./playerImportHelpers.js";
 import { consumeTrackerSyncBridgeImport } from "./trackerSyncBridge.js";
-import { syncChancebookContribution } from "../chancebook/autoSync.js";
+import { syncChancebookContribution } from "../pages/chancebook/autoSync.js";
 
 function getReturnPath() {
     const stored = sessionStorage.getItem("uploadReturnPath");

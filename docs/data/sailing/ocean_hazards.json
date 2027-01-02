@@ -1,0 +1,106 @@
+[
+    {
+        "name": "Stormy seas",
+        "equipment": [
+            {
+                "type": "mast",
+                "minimum": "Oak mast and linen sails"
+            }
+        ],
+        "skills": {
+            "Sailing": 24,
+            "Construction": 11
+        },
+        "wiki": "https://oldschool.runescape.wiki/w/Sailing_hazards"
+    },
+    {
+        "name": "Jagged reefs",
+        "equipment": [],
+        "skills": {},
+        "impossible": true,
+        "note": "There is currently no equipment that prevents this hazard.",
+        "wiki": "https://oldschool.runescape.wiki/w/Sailing_hazards"
+    },
+    {
+        "name": "Fetid waters",
+        "equipment": [
+            "Innoculation station"
+        ],
+        "skills": {
+            "Sailing": 40,
+            "Construction": 37
+        },
+        "wiki": "https://oldschool.runescape.wiki/w/Sailing_hazards"
+    },
+    {
+        "name": "Crystal-flecked waters",
+        "equipment": [
+            {
+                "type": "keel",
+                "minimum": "Adamant keel"
+            }
+        ],
+        "skills": {
+            "Sailing": 66,
+            "Construction": 62
+        },
+        "wiki": "https://oldschool.runescape.wiki/w/Sailing_hazards"
+    },
+    {
+        "name": "Tangled kelp",
+        "equipment": [
+            {
+                "type": "helm",
+                "minimum": "Adamant helm"
+            }
+        ],
+        "skills": {
+            "Sailing": 72,
+            "Construction": 59
+        },
+        "wiki": "https://oldschool.runescape.wiki/w/Sailing_hazards"
+    },
+    {
+        "name": "Icy seas",
+        "equipment": [
+            "Eternal brazier"
+        ],
+        "skills": {
+            "Sailing": 78,
+            "Construction": 72
+        },
+        "wiki": "https://oldschool.runescape.wiki/w/Sailing_hazards"
+    },
+    {
+        "name": "Sunbaked seas",
+        "equipment": [],
+        "skills": {},
+        "impossible": true,
+        "note": "There is currently no equipment that prevents this hazard.",
+        "wiki": "https://oldschool.runescape.wiki/w/Sailing_hazards"
+    },
+    {
+        "name": "Profane waters",
+        "equipment": [],
+        "skills": {},
+        "impossible": true,
+        "note": "There is currently no equipment that prevents this hazard.",
+        "wiki": "https://oldschool.runescape.wiki/w/Sailing_hazards"
+    },
+    {
+        "name": "Scalding seas",
+        "equipment": [],
+        "skills": {},
+        "impossible": true,
+        "note": "There is currently no equipment that prevents this hazard.",
+        "wiki": "https://oldschool.runescape.wiki/w/Sailing_hazards"
+    },
+    {
+        "name": "Cursed seas",
+        "equipment": [],
+        "skills": {},
+        "impossible": true,
+        "note": "There is currently no equipment that prevents this hazard.",
+        "wiki": "https://oldschool.runescape.wiki/w/Sailing_hazards"
+    }
+]

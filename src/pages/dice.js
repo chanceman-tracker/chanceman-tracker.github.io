@@ -1,4 +1,4 @@
-import { NPC_DATA } from "../logic/npcData.js";
+import { NPC_DATA } from "../../public/data/npcData.js";
 import { buildNpcDropEntries, getBestDropRateValue, getDropRateLabel } from "../logic/npcDropEntries.js";
 import { isItemHiddenByTag, isNpcObtainable } from "../logic/itemVisibility.js";
 import { isItemObtainable } from "../logic/sortHelpers.js";

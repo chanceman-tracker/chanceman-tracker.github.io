@@ -1,4 +1,4 @@
-import { NPC_DATA } from "./npcData.js";
+import { NPC_DATA } from "../../public/data/npcData.js";
 import { REQUIREMENT_CHECKS, has, hasElementalRuneRules, hasSkillLevel, isElementalRuneRule, hasNonBoostableSkillLevel } from "./requirements.js";
 import { capitalizeFirstLetter } from "./utils.js";
 import { getNpcEffectiveLevels} from "../logic/itemVisibility.js";

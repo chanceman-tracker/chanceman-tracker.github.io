@@ -1,4 +1,4 @@
-import { NPC_DATA } from "../logic/npcData.js";
+import { NPC_DATA } from "../../public/data/npcData.js";
 import { isDropSlayerLocked, isItemHiddenByTag, isNpcBlockedByFilters, isNpcObtainable, isRuleObtainable, isSourceHiddenByFilters } from "../logic/itemVisibility.js";
 import { parseDropRate } from "../logic/utils.js";
 import { fileStore } from "../storage/fileStore.js";

@@ -5619,17 +5619,14 @@ function canCompleteShadesOfMortton(ctx) {
             continue;
         }
 
-        // If at least one eligible base log is already owned,
-        // that recipe is sufficient. Other logs of this dose
-        // are optional alternatives and should not be listed.
+        // If at least one eligible base log is already owned, that recipe is sufficient.
         const hasOwnedLogOption = oilRecipes.some(({ logsId }) =>
             has(ctx, logsId)
         );
 
         if (hasOwnedLogOption) continue;
 
-        // No eligible base log is owned, so show the missing
-        // rolled logs as alternatives.
+        // No eligible base log is owned, so show the missing rolled logs as alternatives.
         for (const { logsId } of oilRecipes) {
             pyreLogOptions.push([logsId]);
         }

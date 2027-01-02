@@ -1,4 +1,4 @@
-import { NPC_DATA } from "../logic/npcData.js";
+import { NPC_DATA } from "../../public/data/npcData.js";
 import { fileStore } from "../storage/fileStore.js";
 import { invalidateLogicCaches } from "./logicCache.js";
 

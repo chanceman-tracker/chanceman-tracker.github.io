@@ -1,7 +1,7 @@
 import { invalidateLogicCaches } from "../items/logicCache.js";
 import { saveImportedTrackerState } from "./playerImportHelpers.js";
 import { fileStore } from "../storage/fileStore.js";
-import { syncChancebookContribution } from "../chancebook/autoSync.js";
+import { syncChancebookContribution } from "../pages/chancebook/autoSync.js";
 
 function getReturnPath() {
     const stored = sessionStorage.getItem("uploadReturnPath");

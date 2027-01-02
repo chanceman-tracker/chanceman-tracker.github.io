@@ -62,16 +62,16 @@ const routeDefinitions = {
         load: async () => import("./pages/reportABug.js")
     },
     "/chancebook": {
-        load: async () => import("./pages/chancebook.js")
+        load: async () => import("./pages/chancebook/chancebook.js")
     },
     "/chancebook/fun-stats": {
-        load: async () => import("./pages/chancebookFunStats.js")
+        load: async () => import("./pages/chancebook/chancebookFunStats.js")
     },
     "/chancebook/rolled-items": {
-        load: async () => import("./chancebook/rolled-items.js")
+        load: async () => import("./pages/chancebook/rolled-items.js")
     },
     "/chancebook/obtained-items": {
-        load: async () => import("./chancebook/obtained-items.js")
+        load: async () => import("./pages/chancebook/obtained-items.js")
     }
 };
 

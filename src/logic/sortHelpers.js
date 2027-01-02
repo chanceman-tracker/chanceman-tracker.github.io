@@ -7,7 +7,7 @@ import {
 } from "./itemVisibility.js";
 import { fileStore } from "../storage/fileStore.js";
 import { canReachNpc, evaluateRule } from "./itemAvailability.js";
-import { NPC_DATA } from "./npcData.js";
+import { NPC_DATA } from "../../public/data/npcData.js";
 import { isIronmanAccount } from "./playerState.js";
 import { hasTelegrabRunes } from "./requirements.js";
 

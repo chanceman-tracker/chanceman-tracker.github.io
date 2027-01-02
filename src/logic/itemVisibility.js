@@ -1,5 +1,5 @@
 import { canDoOtherMethod, canReachNpc } from "./itemAvailability.js";
-import { NPC_DATA } from "./npcData.js";
+import { NPC_DATA } from "../../public/data/npcData.js";
 import { hasSuperiorSlayerUnlock, isIronmanAccount } from "./playerState.js";
 import { has, hasButterflyNet, hasSkillLevel, hasNonBoostableSkillLevel } from "./requirements.js";
 import { capitalizeFirstLetter } from "./utils.js";

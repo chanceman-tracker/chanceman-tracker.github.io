@@ -3,7 +3,7 @@ import { canReachNpc, evaluateRule } from "../logic/itemAvailability.js";
 import { getBoostedRequirementLabel,canMeetRequirementWithBoost, getBaseSkillLevel, getSkillBoostAmount, } from "../logic/skillBoosts.js";
 import { getHighlightClasses, isItemSourcesChanged, markNewItems, markSourceSignature } from "../logic/highlightState.js";
 import { areNpcSkillsMet, getNpcEffectiveLevels, isDropSlayerLocked, isItemHiddenByTag, isNpcBlockedByFilters, isNpcObtainable, isRuleObtainable, isSourceHiddenByFilters } from "../logic/itemVisibility.js";
-import { NPC_DATA } from "../logic/npcData.js";
+import { NPC_DATA } from "../../public/data/npcData.js";
 import { has, hasTelegrabRunes } from "../logic/requirements.js";
 import { getObtainabilityRank } from "../logic/sortHelpers.js";
 import { capitalizeFirstLetter, parseDropRate } from "../logic/utils.js";

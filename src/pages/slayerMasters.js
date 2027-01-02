@@ -1,6 +1,6 @@
 import { REQUIREMENT_CHECKS, hasElementalRuneRules, isElementalRuneRule } from "../logic/requirements.js";
 import { fileStore } from "../storage/fileStore.js";
-import { NPC_DATA } from "../logic/npcData.js";
+import { NPC_DATA } from "../../public/data/npcData.js";
 
 const SLAYER_RULE_LABELS = {
     canAssignWaterfiendsBarbarianFiremaking1: "Barbarian firemaking 1 completed",
